@@ -2,15 +2,9 @@ extends CharacterBody2D
 
 class_name Player
 
-signal bonk
 
 @export var speed = 8
-@export var animation_speed = 0.04
-@export var animation_threshold = 2
-# max walk velocity is 60
-@export var zoomy_threshold = 125
-@export var dash_speed = 10
-@export var max_energy = 800
+
 var movementVector
 
 # Called when the node enters the scene tree for the first time.
