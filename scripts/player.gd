@@ -6,7 +6,7 @@ class_name Player
 @export var speed = 8
 
 var movementVector
-
+#test
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	velocity = Vector2.ZERO
