@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhessxhydpi2p"]
+
+[ext_resource type="Script" uid="uid://dm0p6odau2igp" path="res://scripts/camera.gd" id="1_cvpoc"]
+
+[node name="Camera" type="Camera2D"]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 1.7
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.15
+drag_top_margin = 0.15
+drag_right_margin = 0.15
+drag_bottom_margin = 0.15
+script = ExtResource("1_cvpoc")
