@@ -1,9 +1,10 @@
-[gd_scene load_steps=19 format=3 uid="uid://bldri7vfa8mmf"]
+[gd_scene load_steps=20 format=3 uid="uid://bldri7vfa8mmf"]
 
 [ext_resource type="Script" uid="uid://3pksvauxxi11" path="res://scripts/player.gd" id="1_7ffgw"]
 [ext_resource type="Texture2D" uid="uid://dt5fjryv4om6x" path="res://images/Guy_Spritesheet.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://dnmcxtp2lxp8y" path="res://images/Slice_Spritesheet.png" id="3_qhqgy"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c0w438tluwp62" path="res://scenes/player_animation_state_machine.tres" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://ddwy2e8g8tpv0" path="res://scenes/hud.tscn" id="5_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cadmt"]
 size = Vector2(6, 4)
@@ -29,22 +30,6 @@ _data = {
 &"Slice": SubResource("Animation_qhqgy")
 }
 
-[sub_resource type="Animation" id="Animation_tuyoq"]
-resource_name = "Player Idle Front"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PlayerSprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 1]
-}
-
 [sub_resource type="Animation" id="Animation_fjrip"]
 resource_name = "Player Idle Back"
 loop_mode = 1
@@ -61,8 +46,8 @@ tracks/0/keys = {
 "values": [2, 3]
 }
 
-[sub_resource type="Animation" id="Animation_smehm"]
-resource_name = "Player Idle Right"
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "Player Idle Front"
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -74,7 +59,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [4, 5]
+"values": [0, 1]
 }
 
 [sub_resource type="Animation" id="Animation_ur7pv"]
@@ -93,9 +78,8 @@ tracks/0/keys = {
 "values": [6, 7]
 }
 
-[sub_resource type="Animation" id="Animation_y4r1p"]
-resource_name = "Player Walk Front"
-length = 0.5
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "Player Idle Right"
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -104,10 +88,10 @@ tracks/0/path = NodePath("PlayerSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [8, 9]
+"values": [4, 5]
 }
 
 [sub_resource type="Animation" id="Animation_d2wvv"]
@@ -127,8 +111,8 @@ tracks/0/keys = {
 "values": [10, 11]
 }
 
-[sub_resource type="Animation" id="Animation_3v2ag"]
-resource_name = "Player Walk Right"
+[sub_resource type="Animation" id="Animation_y4r1p"]
+resource_name = "Player Walk Front"
 length = 0.5
 loop_mode = 1
 tracks/0/type = "value"
@@ -141,7 +125,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [12, 13]
+"values": [8, 9]
 }
 
 [sub_resource type="Animation" id="Animation_jej6c"]
@@ -159,6 +143,23 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_3v2ag"]
+resource_name = "Player Walk Right"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [12, 13]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qlg0r"]
@@ -197,6 +198,7 @@ shape = SubResource("RectangleShape2D_cadmt")
 texture = ExtResource("2_qhqgy")
 hframes = 4
 vframes = 4
+frame = 6
 
 [node name="Slice" type="Sprite2D" parent="."]
 texture = ExtResource("3_qhqgy")
@@ -223,3 +225,5 @@ anim_player = NodePath("../PlayerAnimationPlayer")
 parameters/PlayerAnimationStates/IdleBlendSpace/blend_position = Vector2(0, 0)
 parameters/PlayerAnimationStates/WalkBlendSpace/blend_position = Vector2(0, 0)
 parameters/TimeScale/scale = 1.0
+
+[node name="HUD" parent="." instance=ExtResource("5_qlg0r")]

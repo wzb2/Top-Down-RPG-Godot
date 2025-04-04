@@ -3,14 +3,68 @@ extends Camera2D
 class_name Camera
 
 const ZOOM_SPEED: float = 5
+const NORMAL_SMOOTHING_SPEED: float = 5
+const ZOOING_SMOOTHING_SPEED: float = 1.7
+
+const MAX_CAMERA_ZOOM_POSITION_OFFSET: float = 150
+
+const BUMP_MULTIPLIER: float = 0.01
+const BUMP_DURATION: float = 0.05
 
 var zoom_setpoint: Vector2 = Vector2(1, 1)
+var zooming: bool = false
 
-# change when in low visibility conditions (room, snow, etc. )
-@export var zoom_multiplier: float = 1
+@export var player: Player
+@onready var bump_timer: Timer = $BumpTimer
 
-func _process(_delta) -> void:
-	var error = zoom_setpoint - zoom
+func _ready() -> void:
+	position = player.position
+	drag_horizontal_enabled = false
+	drag_vertical_enabled = false
+	reset_smoothing()
+	drag_horizontal_enabled = true
+	drag_vertical_enabled = true
+
+func _process(_delta: float) -> void:
+	zooming = Input.is_action_pressed("zoom")
+	
+	update_pos()
+	update_camera_bump()
+	
+	# zoom
+	var error: Vector2 = zoom_setpoint - zoom
 	zoom += error * ZOOM_SPEED * _delta
 	if error.length() < 0.001:
 		zoom = zoom_setpoint
+
+func update_pos():
+		# update camera position
+	if zooming:
+		position.x = player.velocity.x * get_viewport_rect().size.x * 0.01
+		position.y = player.velocity.y * get_viewport_rect().size.y * 0.01
+		if position.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
+			position = position.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
+		position += player.position
+		zoom_setpoint = Vector2(0.6, 0.6)
+		position_smoothing_speed = ZOOING_SMOOTHING_SPEED
+	else:
+		position = player.position
+		zoom_setpoint = Vector2(1, 1)
+		position_smoothing_speed = NORMAL_SMOOTHING_SPEED
+
+func update_camera_bump():
+	if player.collide && player.velocity.length() > player.BUMP_VELOCITY_THRESHOLD:
+		camera_bump(player.velocity * BUMP_MULTIPLIER, BUMP_DURATION, Vector2(0.2, 0.2))
+
+func camera_bump(vector: Vector2, duration: float, min_percent: Vector2 = Vector2.ZERO):
+	var new_vector: Vector2 = vector * 2
+	new_vector.x *= randf()
+	new_vector.y *= randf()
+	new_vector = new_vector.min(new_vector * min_percent)
+	new_vector -= vector
+	offset += new_vector
+	bump_timer.start(duration)
+	
+
+func _on_bump_timer_timeout() -> void:
+	offset = Vector2.ZERO

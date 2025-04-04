@@ -22,6 +22,7 @@
  - [ ] Tracking and pathfinding
  - [ ] AI
  - [ ] Loot?
+ - [ ] Boss
 ### NPCs and stuff
  - [ ] NPCs
  - [ ] Movement (Follow route, wander)
@@ -31,3 +32,6 @@
 ### Misc
  - [ ] Save and load
  - [ ] Particles
+ - [ ] Lighting? (day night cycle?)
+ - [ ] Visibility change with environment
+ - [ ] Camera shake

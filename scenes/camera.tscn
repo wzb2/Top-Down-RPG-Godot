@@ -13,3 +13,8 @@ drag_top_margin = 0.15
 drag_right_margin = 0.15
 drag_bottom_margin = 0.15
 script = ExtResource("1_cvpoc")
+
+[node name="BumpTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="BumpTimer" to="." method="_on_bump_timer_timeout"]
