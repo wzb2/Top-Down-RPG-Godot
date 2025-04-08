@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ddwy2e8g8tpv0" path="res://scenes/hud.tscn" id="5_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cadmt"]
-size = Vector2(6, 4)
+size = Vector2(8, 5)
 
 [sub_resource type="Animation" id="Animation_qhqgy"]
 resource_name = "slice"
@@ -191,16 +191,18 @@ script = ExtResource("1_7ffgw")
 metadata/_edit_group_ = true
 
 [node name="WallHitbox" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
+position = Vector2(0, -2.5)
 shape = SubResource("RectangleShape2D_cadmt")
 
 [node name="PlayerSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
 texture = ExtResource("2_qhqgy")
 hframes = 4
 vframes = 4
-frame = 6
+frame = 1
 
 [node name="Slice" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
 texture = ExtResource("3_qhqgy")
 hframes = 2
 vframes = 2
@@ -222,7 +224,7 @@ libraries = {
 tree_root = SubResource("AnimationNodeBlendTree_tuyoq")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../PlayerAnimationPlayer")
-parameters/PlayerAnimationStates/IdleBlendSpace/blend_position = Vector2(0, 0)
+parameters/PlayerAnimationStates/IdleBlendSpace/blend_position = Vector2(-0.00849861, 0.397163)
 parameters/PlayerAnimationStates/WalkBlendSpace/blend_position = Vector2(0, 0)
 parameters/TimeScale/scale = 1.0
 

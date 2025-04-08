@@ -23,7 +23,7 @@ static func velocity_update_with_stairs(current_velocity: Vector2, update_by_vec
 	var new_velocity: Vector2
 	
 	if unmodified_new_velocity.length() > 0:
-		new_velocity = unmodified_new_velocity + unmodified_new_velocity.x * Vector2(0, sin(deg_to_rad(get_tile_incline_angle(position, tilemap_floor))))
+		new_velocity = unmodified_new_velocity + unmodified_new_velocity.x * Vector2(0, tan(deg_to_rad(get_tile_incline_angle(position, tilemap_floor))))
 		new_velocity = new_velocity.normalized() * get_tile_speed_modifier(position, tilemap_floor) * unmodified_new_velocity.length()
 			
 	if new_velocity.length() > max_velocity_length:
@@ -55,3 +55,11 @@ static func get_tile_speed_modifier(position: Vector2, tilemap_floor: TileMapLay
 		return Vector2(1, 1) - data
 	else:
 		return Vector2(1, 1)
+		
+
+static func get_tile_damage_rate(position: Vector2, tilemap_floor: TileMapLayer) -> float:
+	var data = get_custom_floor_tile_data(position, "Damage Per Tick", tilemap_floor)
+	if data != null:
+		return data
+	else:
+		return 0

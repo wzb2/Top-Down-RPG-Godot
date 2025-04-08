@@ -18,14 +18,19 @@ const TIRED_RESET_PERCENTAGE_THRESHOLD: float = 0.35
 const STAMINA_REGEN_RATE: float = 20
 const MAX_STAMNA: float = 100
 
+const MAX_HP: float = 100
+
 const BUMP_VELOCITY_THRESHOLD: float = 50
 const BUMP_VELOCITY_MULTIPLIER: float = 0.5
 
-@onready var animation_tree = $PlayerAnimationTree
-@onready var slice_animation_player = $SliceAnimationPlayer
-@onready var slice_sprite = $Slice
+@onready var animation_tree: AnimationTree = $PlayerAnimationTree
+@onready var slice_animation_player: AnimationPlayer = $SliceAnimationPlayer
+@onready var slice_sprite: Sprite2D = $Slice
+@onready var player_sprite: Sprite2D = $PlayerSprite
 
 @export var tilemap_floor: TileMapLayer
+
+@export var camera: Camera
 
 var movement_vector: Vector2 = Vector2.ZERO
 var direction: Vector2 = Vector2.DOWN
@@ -46,6 +51,27 @@ var stamina: float = MAX_STAMNA:
 			value = 0
 			tired = true
 		stamina = value
+		
+var hp: float = MAX_HP:
+	set(value):
+		if value > MAX_HP:
+			value = MAX_HP
+		elif value < 0:
+			value = 0
+		hp = value
+
+
+const JUMP_VELOCITY: float = 2
+const JUMP_GRAVITY: float = 0.2
+
+const SPRITE_OFFSET: float = -6
+
+var on_ground: bool = true
+var current_jump_height: float = 0
+var current_jump_velocity: float = 0
+
+var jumping: bool = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -54,6 +80,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	update_inputs()
 	movement(_delta)
+	jump_and_floor_damage_update()
 	player_animation()
 	
 
@@ -63,6 +90,7 @@ func _physics_process(_delta: float) -> void:
 func update_inputs() -> void:
 	sprinting = Input.is_action_pressed("sprint")
 	attacking = Input.is_action_just_pressed("attack")
+	jumping = Input.is_action_pressed("jump")
 	
 	movement_vector = Vector2(
 		Input.get_action_strength("right") - Input.get_action_strength("left"),
@@ -85,7 +113,7 @@ func movement(_delta) -> void:
 	
 	# slice animation and dash
 	if attacking:
-		if movement_vector and !tired:
+		if movement_vector and not tired:
 			stamina -= 5
 			movement_vector *= DASH_SPEED_MULTIPLIER
 		
@@ -98,17 +126,34 @@ func movement(_delta) -> void:
 		slice_animation_player.play("Slice")
 	
 	# sprint
-	if sprinting and !tired:
+	if sprinting and not tired:
 		stamina -= 0.2
 		movement_vector *= SPRINT_SPEED_MULTIPLIER
 	
 	unmodified_velocity = Globals.velocity_update(unmodified_velocity, movement_vector, FRICTION)
-	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, movement_vector, FRICTION, position, tilemap_floor, MAX_VELOCITY) * SPEED
+	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, MAX_VELOCITY) * SPEED
 	
 	collide = move_and_slide()
 	
  
 
+func jump_and_floor_damage_update():
+	if on_ground and jumping:
+		current_jump_velocity = JUMP_VELOCITY
+		on_ground = false
+	
+	if not on_ground:
+		current_jump_velocity -= JUMP_GRAVITY
+		current_jump_height -= current_jump_velocity
+		if current_jump_height > 0:
+			on_ground = true
+			current_jump_velocity = 0
+			current_jump_height = 0
+	else:
+		damage(Globals.get_tile_damage_rate(position, tilemap_floor))
+
+	player_sprite.position.y = current_jump_height + SPRITE_OFFSET
+	slice_sprite.position.y = current_jump_height + SPRITE_OFFSET
 
 
 func player_animation() -> void:
@@ -119,3 +164,10 @@ func player_animation() -> void:
 	animation_tree.set("parameters/PlayerAnimationStates/WalkBlendSpace/blend_position", direction)
 	animation_tree.set("parameters/PlayerAnimationStates/IdleBlendSpace/blend_position", direction)
 	
+
+
+
+
+func damage(amount):
+	hp -= amount
+	camera.camera_bump(Vector2(0.15, 0.15) * amount, 0.05, Vector2(0.05, 0.05))

@@ -2,9 +2,11 @@
 ## To-Do:
 ### Player
  - [ ] Fix stairs?
- - [ ] Hp
+ - [ ] HP (bleeding?)
  - [ ] More animations (Face, holding item, attack)
  - [ ] Inventory system
+ - [ ] HP regen
+ - [ ] Actual attack
 ### HUD
  - [ ] HUD
  - [ ] Death scene
@@ -35,3 +37,4 @@
  - [ ] Lighting? (day night cycle?)
  - [ ] Visibility change with environment
  - [ ] Camera shake
+ - [ ] Angle class

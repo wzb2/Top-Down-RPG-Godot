@@ -4,22 +4,127 @@ class_name Spiky
 
 const FRICTION: float = 0.8
 
-const SPEED: float = 7
+const NORMAL_SPEED: float = 6
+const SEARCH_SPEED: float = 3
 
-var player: Player
+const AGRO_DISTANCE: float = 150
+
+const STOP_PURSUIT_DISTANCE: float = 300
+const MIN_PURSUIT_DISTANCE: float = 8
+const START_SEARCH_DISTANCE: float = 2
+
+const SEARCH_EXIT_THRESHOLD: float = 0.9995
+const SEARCH_ANGLE_CHANGE_THRESHOLD: float = 0.996
+const SEARCH_RANGE: float = deg_to_rad(90)
+const MAX_SEARCH_DISTANCE: float = 150
+const MAX_MOVEMENT_PAUSE_TIME: float = 1.25
+const MIN_MOVEMENT_PAUSE_TIME: float = 0.1
+
+const STOP_ATTACK_START_PURSUIT_DISTANCE: float = 25
+
+const LUNGE_SPEED_MULTIPLIER: float = 1
+const BACK_SPEED_MULTIPLIER: float = 0.2
+
+const DAMAGE: float = 5
+
+@export var player: Player
 @onready var raycast: RayCast2D = $RayCast2D
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var pause_movement_timer: Timer = $PauseMovementTimer
+@onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
+
+var direction: Vector2 = Vector2.ZERO
 
 var movement_vector: Vector2 = Vector2.ZERO
 var can_see_player: bool = false
+@onready var last_seen_player_pos: Vector2 = player.position
+@onready var last_seen_player_vel: Vector2 = player.velocity
+var search_angle_modifier: float = 0
+
+@onready var vector_to_player: Vector2 = player.position - position
+var vector_to_last_seen_player_pos: Vector2 = last_seen_player_pos - position
+
+var collide: bool = false
+
+var speed: float = NORMAL_SPEED
+
+enum States {IDLE, PURSUING, SEARCHING, ATTACKING}
+var current_state: States = States.IDLE
+
+func _physics_process(_delta: float) -> void:
+	movement()
+	animation()
 
 
 
 func movement() -> void:
-	raycast.target_position = player.position
+	vector_to_player = player.position - position
+	vector_to_last_seen_player_pos = last_seen_player_pos - position
 	
-	if raycast.is_colliding():
-		velocity = Globals.velocity_update(velocity, Vector2.ZERO, FRICTION) * SPEED
-	else:
-		velocity = Globals.velocity_update(velocity, movement_vector, FRICTION) * SPEED
+	raycast.target_position = player.position - position
+	can_see_player = not raycast.is_colliding()
+	var touching_player: bool = vector_to_player.length() < MIN_PURSUIT_DISTANCE
 	
-	move_and_slide()
+	match (current_state):
+		States.IDLE:
+			movement_vector = Vector2.ZERO
+			if can_see_player and vector_to_player.length() < AGRO_DISTANCE:
+				current_state = States.PURSUING
+				
+		States.PURSUING:
+			speed = NORMAL_SPEED
+			if can_see_player:
+				movement_vector = vector_to_player
+				last_seen_player_vel = player.velocity
+				last_seen_player_pos = player.position - last_seen_player_vel.normalized() * 10
+			else:
+				movement_vector = vector_to_last_seen_player_pos
+			if movement_vector.length() > STOP_PURSUIT_DISTANCE:
+				current_state = States.IDLE
+			elif movement_vector.length() < START_SEARCH_DISTANCE and not can_see_player:
+				current_state = States.SEARCHING
+				search_angle_modifier = 0
+			if touching_player:
+				if can_see_player:
+					current_state = States.ATTACKING
+			movement_vector = movement_vector.normalized()
+		
+		States.SEARCHING:
+			speed = SEARCH_SPEED
+			
+			if pause_movement_timer.is_stopped():
+				movement_vector = last_seen_player_vel.normalized().rotated(search_angle_modifier)
+				if randf() > SEARCH_ANGLE_CHANGE_THRESHOLD:
+					search_angle_modifier = randf() * SEARCH_RANGE
+					pause_movement_timer.start(randf() * (MAX_MOVEMENT_PAUSE_TIME - MIN_MOVEMENT_PAUSE_TIME) + MIN_MOVEMENT_PAUSE_TIME)
+			else:
+				movement_vector = Vector2.ZERO
+			if randf() > SEARCH_EXIT_THRESHOLD or vector_to_last_seen_player_pos.length() > MAX_SEARCH_DISTANCE:
+				current_state = States.IDLE
+			if can_see_player:
+				current_state = States.PURSUING
+		
+		States.ATTACKING:
+			if attack_cooldown_timer.is_stopped():
+				movement_vector = vector_to_player.normalized() * LUNGE_SPEED_MULTIPLIER
+				if touching_player:
+					attack_cooldown_timer.start()
+					player.damage(DAMAGE)
+			else:
+				movement_vector = -vector_to_player.normalized() * BACK_SPEED_MULTIPLIER
+			if vector_to_player.length() > STOP_ATTACK_START_PURSUIT_DISTANCE or not can_see_player:
+				current_state = States.PURSUING
+	
+	
+	velocity = Globals.velocity_update(velocity, movement_vector * speed, FRICTION)
+	
+	collide = move_and_slide()
+
+
+func animation():
+	if movement_vector:# and not current_state == States.ATTACKING:
+		if current_state == States.ATTACKING:
+			direction = vector_to_player.normalized()
+		else:
+			direction = velocity.normalized()
+	animation_tree.set("parameters/blend_position", direction)
