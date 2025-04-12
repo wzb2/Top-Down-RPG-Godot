@@ -15,10 +15,12 @@ const BUMP_DURATION: float = 0.05
 var zoom_setpoint: Vector2 = Vector2(1, 1)
 var zooming: bool = false
 
-@export var player: Player
+var player: Player
 @onready var bump_timer: Timer = $BumpTimer
 
 func _ready() -> void:
+	player = get_tree().current_scene.player
+	
 	position = player.position
 	drag_horizontal_enabled = false
 	drag_vertical_enabled = false
@@ -34,10 +36,8 @@ func _process(_delta: float) -> void:
 	update_camera_bump()
 	
 	# zoom
-	var error: Vector2 = zoom_setpoint - zoom
-	zoom += error * ZOOM_SPEED * _delta
-	if error.length() < 0.001:
-		zoom = zoom_setpoint
+	zoom = Globals.update_proportional_controller_vector(zoom, zoom_setpoint, ZOOM_SPEED, _delta)
+
 
 func update_pos():
 		# update camera position

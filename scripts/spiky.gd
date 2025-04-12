@@ -27,27 +27,31 @@ const BACK_SPEED_MULTIPLIER: float = 0.2
 
 const DAMAGE: float = 5
 
-const PLAYER_POS_OFFEST: Vector2 = Vector2(0, -4)
-
-@export var player: Player
-@export var tilemap_stairs: TileMapLayer
+var player: Player
+var tilemap_stairs: TileMapLayer
 
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var pause_movement_timer: Timer = $PauseMovementTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 
-var direction: Vector2 = Vector2.ZERO
+var last_seen_player_pos: Vector2
+var last_seen_player_vel: Vector2
+
+var vector_to_player: Vector2
+var vector_to_last_seen_player_pos: Vector2
+
+
 
 var movement_vector: Vector2 = Vector2.ZERO
+
 var can_see_player: bool = false
-@onready var adjusted_player_pos: Vector2 = player.position + PLAYER_POS_OFFEST
-@onready var last_seen_player_pos: Vector2 = adjusted_player_pos
-@onready var last_seen_player_vel: Vector2 = player.velocity
+
 var search_angle_modifier: float = 0
 
-@onready var vector_to_player: Vector2 = adjusted_player_pos - position
-var vector_to_last_seen_player_pos: Vector2 = last_seen_player_pos - position
+
+
+var direction: Vector2 = Vector2.ZERO
 
 var collide: bool = false
 
@@ -56,19 +60,29 @@ var speed: float = NORMAL_SPEED
 enum States {IDLE, PURSUING, SEARCHING, ATTACKING}
 var current_state: States = States.IDLE
 
+
+func _ready() -> void:
+	player = get_tree().current_scene.player
+	tilemap_stairs = get_tree().current_scene.tilemap_floor
+	
+	last_seen_player_pos = player.position
+	last_seen_player_vel = player.velocity
+
+	vector_to_player = player.position - position
+	vector_to_last_seen_player_pos = last_seen_player_pos - position
+
+
 func _physics_process(_delta: float) -> void:
 	movement()
 	animation()
 
 
 
-func movement() -> void:
-	adjusted_player_pos = player.position + PLAYER_POS_OFFEST
-	
-	vector_to_player = adjusted_player_pos - position
+func movement() -> void:	
+	vector_to_player = player.position - position
 	vector_to_last_seen_player_pos = last_seen_player_pos - position
 	
-	raycast.target_position = adjusted_player_pos - position
+	raycast.target_position = player.position - position
 	can_see_player = not raycast.is_colliding()
 	var touching_player: bool = vector_to_player.length() < MIN_PURSUIT_DISTANCE
 	
@@ -83,7 +97,7 @@ func movement() -> void:
 			if can_see_player:
 				movement_vector = vector_to_player
 				last_seen_player_vel = player.velocity
-				last_seen_player_pos = adjusted_player_pos - last_seen_player_vel.normalized() * 10
+				last_seen_player_pos = player.position - last_seen_player_vel.normalized() * 10
 			else:
 				movement_vector = vector_to_last_seen_player_pos
 			if movement_vector.length() > STOP_PURSUIT_DISTANCE:
@@ -123,8 +137,7 @@ func movement() -> void:
 				current_state = States.PURSUING
 	
 	
-	#velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_stairs), movement_vector * speed, FRICTION)
-	
+	velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_stairs), movement_vector * speed, FRICTION)
 	collide = move_and_slide()
 
 

@@ -2,6 +2,21 @@ extends Node
 
 class_name  Globals
 
+
+static func update_proportional_controller_float(current: float, setpoint: float, rate: float, _delta: float):
+	var error: float = setpoint - current
+	var new_val: float = current + error * rate * _delta
+	if abs(error) < 0.001:
+		new_val = setpoint
+	return new_val
+
+static func update_proportional_controller_vector(current: Vector2, setpoint: Vector2, rate: float, _delta: float):
+	var error: Vector2 = setpoint - current
+	var new_val: Vector2 = current + error * rate * _delta
+	if error.length() < 0.001:
+		new_val = setpoint
+	return new_val
+
 static func velocity_update(current_velocity: Vector2, update_by_vector: Vector2, friction: float, max_velocity_length: float = 99999999) -> Vector2:
 	var unmodified_new_velocity: Vector2 = current_velocity
 	unmodified_new_velocity *= friction

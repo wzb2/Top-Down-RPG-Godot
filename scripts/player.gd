@@ -29,9 +29,9 @@ const BOUNCE_VELOCITY_THRESHOLD: float = 50
 @onready var slice_sprite: Sprite2D = $Slice
 @onready var player_sprite: Sprite2D = $PlayerSprite
 
-@export var tilemap_floor: TileMapLayer
+var tilemap_floor: TileMapLayer
 
-@export var camera: Camera
+var camera: Camera
 
 var movement_vector: Vector2 = Vector2.ZERO
 var direction: Vector2 = Vector2.DOWN
@@ -76,6 +76,9 @@ var jumping: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	tilemap_floor = get_tree().current_scene.tilemap_floor
+	camera = get_tree().current_scene.camera
+	
 	velocity = Vector2.ZERO
 
 func _physics_process(_delta: float) -> void:
@@ -83,6 +86,7 @@ func _physics_process(_delta: float) -> void:
 	movement(_delta)
 	jump_and_floor_damage_update()
 	player_animation()
+	
 
 
 
@@ -129,7 +133,7 @@ func movement(_delta) -> void:
 	
 	# sprint
 	if sprinting and not tired:
-		stamina -= 0.2
+		stamina -= 0.2 * _delta * 60
 		movement_vector *= SPRINT_SPEED_MULTIPLIER
 	
 	unmodified_velocity = Globals.velocity_update(unmodified_velocity, movement_vector, FRICTION)
