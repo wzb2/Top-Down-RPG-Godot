@@ -3,8 +3,9 @@ extends Camera2D
 class_name Camera
 
 const ZOOM_SPEED: float = 5
-const NORMAL_SMOOTHING_SPEED: float = 5
+const NORMAL_SMOOTHING_SPEED: float = 8
 const ZOOING_SMOOTHING_SPEED: float = 1.7
+const ZOOM_OFFSET_MULTIPLIER: Vector2 = Vector2(0.012, 0.015)
 
 const MAX_CAMERA_ZOOM_POSITION_OFFSET: float = 150
 
@@ -21,6 +22,7 @@ func _ready() -> void:
 	position = player.position
 	drag_horizontal_enabled = false
 	drag_vertical_enabled = false
+	await get_tree().process_frame
 	reset_smoothing()
 	drag_horizontal_enabled = true
 	drag_vertical_enabled = true
@@ -40,8 +42,7 @@ func _process(_delta: float) -> void:
 func update_pos():
 		# update camera position
 	if zooming:
-		position.x = player.velocity.x * get_viewport_rect().size.x * 0.01
-		position.y = player.velocity.y * get_viewport_rect().size.y * 0.01
+		position = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
 		if position.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
 			position = position.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
 		position += player.position

@@ -20,8 +20,9 @@ const MAX_STAMNA: float = 100
 
 const MAX_HP: float = 100
 
-const BUMP_VELOCITY_THRESHOLD: float = 50
+const BUMP_VELOCITY_THRESHOLD: float = 60
 const BUMP_VELOCITY_MULTIPLIER: float = 0.5
+const BOUNCE_VELOCITY_THRESHOLD: float = 50
 
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var slice_animation_player: AnimationPlayer = $SliceAnimationPlayer
@@ -82,7 +83,7 @@ func _physics_process(_delta: float) -> void:
 	movement(_delta)
 	jump_and_floor_damage_update()
 	player_animation()
-	
+
 
 
 
@@ -101,9 +102,10 @@ func update_inputs() -> void:
 
 func movement(_delta) -> void:
 	# bouncce off wall
-	if collide:
+	if collide and velocity.length() > BOUNCE_VELOCITY_THRESHOLD:
 		var bounce_vector: Vector2 = get_last_slide_collision().get_normal()
-		unmodified_velocity = unmodified_velocity.bounce(bounce_vector)
+		var bounced_vel: Vector2 = unmodified_velocity.bounce(bounce_vector)
+		unmodified_velocity = bounced_vel
 		if velocity.length() > BUMP_VELOCITY_THRESHOLD:
 			unmodified_velocity *= BUMP_VELOCITY_MULTIPLIER
 	
@@ -131,7 +133,13 @@ func movement(_delta) -> void:
 		movement_vector *= SPRINT_SPEED_MULTIPLIER
 	
 	unmodified_velocity = Globals.velocity_update(unmodified_velocity, movement_vector, FRICTION)
-	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, MAX_VELOCITY) * SPEED
+	var point_quary_params: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
+	point_quary_params.position = position
+	point_quary_params.collision_mask = 2
+	var is_on_slope: bool = not get_world_2d().direct_space_state.intersect_point(point_quary_params, 1).is_empty()
+	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * SPEED
+	if collide:
+		velocity *= 0.8
 	
 	collide = move_and_slide()
 	
@@ -150,7 +158,9 @@ func jump_and_floor_damage_update():
 			current_jump_velocity = 0
 			current_jump_height = 0
 	else:
-		damage(Globals.get_tile_damage_rate(position, tilemap_floor))
+		var dmg: float = Globals.get_tile_damage_rate(position, tilemap_floor)
+		if dmg > 0:
+			damage(dmg)
 
 	player_sprite.position.y = current_jump_height + SPRITE_OFFSET
 	slice_sprite.position.y = current_jump_height + SPRITE_OFFSET

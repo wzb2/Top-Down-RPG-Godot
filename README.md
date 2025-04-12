@@ -1,11 +1,11 @@
 # Top Down RPG
 ## To-Do:
 ### Player
- - [ ] Fix stairs?
  - [ ] HP (bleeding?)
  - [ ] More animations (Face, holding item, attack)
  - [ ] Inventory system
  - [ ] HP regen
+ - [ ] FIX STAIRS AND BOUNCE
  - [ ] Actual attack
 ### HUD
  - [ ] HUD
@@ -37,4 +37,3 @@
  - [ ] Lighting? (day night cycle?)
  - [ ] Visibility change with environment
  - [ ] Camera shake
- - [ ] Angle class
