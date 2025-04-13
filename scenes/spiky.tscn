@@ -98,7 +98,7 @@ blend_point_3/pos = Vector2(-0.7, 0)
 blend_mode = 1
 
 [node name="Spiky" type="CharacterBody2D"]
-collision_layer = 0
+collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_ul80s")
 
@@ -131,4 +131,8 @@ target_position = Vector2(0, 0)
 one_shot = true
 
 [node name="AttackCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SearchTimer" type="Timer" parent="."]
+wait_time = 20.0
 one_shot = true

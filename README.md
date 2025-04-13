@@ -5,7 +5,7 @@
  - [ ] More animations (Face, holding item, attack)
  - [ ] Inventory system
  - [ ] HP regen
- - [ ] FIX STAIRS AND BOUNCE
+ - [ ] Fix bounce?
  - [ ] Actual attack
 ### HUD
  - [ ] HUD
@@ -21,6 +21,7 @@
  - [ ] Doors (Go to different scene)
 ### Enemies
  - [ ] Spawning (Random, placed, respawning)
+ - [ ] HP and dying
  - [ ] Tracking and pathfinding
  - [ ] AI
  - [ ] Loot?

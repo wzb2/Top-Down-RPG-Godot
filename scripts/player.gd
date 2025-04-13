@@ -25,8 +25,8 @@ const BUMP_VELOCITY_MULTIPLIER: float = 0.5
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
 
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
-@onready var slice_animation_player: AnimationPlayer = $SliceAnimationPlayer
-@onready var slice_sprite: Sprite2D = $Slice
+@onready var attack: Node2D = $Attack
+@onready var attack_animation_player: AnimationPlayer = $Attack/SliceAnimationPlayer
 @onready var player_sprite: Sprite2D = $PlayerSprite
 
 var tilemap_floor: TileMapLayer
@@ -123,13 +123,15 @@ func movement(_delta) -> void:
 			stamina -= 5
 			movement_vector *= DASH_SPEED_MULTIPLIER
 		
+		attack_animation_player.play("Slice")
+	
+	if attack_animation_player.is_playing():
 		var attack_angle = direction.angle() - deg_to_rad(90)
-		slice_sprite.global_rotation = attack_angle
+		attack.global_rotation = attack_angle
 		if attack_angle >= deg_to_rad(-90) and attack_angle <= deg_to_rad(180):
-			slice_sprite.z_index = 0
+			attack.z_index = 0
 		else:
-			slice_sprite.z_index = -1
-		slice_animation_player.play("Slice")
+			attack.z_index = -1
 	
 	# sprint
 	if sprinting and not tired:
@@ -167,7 +169,7 @@ func jump_and_floor_damage_update():
 			damage(dmg)
 
 	player_sprite.position.y = current_jump_height + SPRITE_OFFSET
-	slice_sprite.position.y = current_jump_height + SPRITE_OFFSET
+	attack.position.y = current_jump_height + SPRITE_OFFSET
 
 
 func player_animation() -> void:
@@ -185,3 +187,7 @@ func player_animation() -> void:
 func damage(amount):
 	hp -= amount
 	camera.camera_bump(Vector2(0.15, 0.15) * amount, 0.05, Vector2(0.05, 0.05))
+
+
+func _on_attack_area_2d_body_entered(body: Node2D) -> void:
+	body.queue_free()

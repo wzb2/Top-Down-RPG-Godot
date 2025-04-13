@@ -13,7 +13,7 @@ const STOP_PURSUIT_DISTANCE: float = 300
 const MIN_PURSUIT_DISTANCE: float = 8
 const START_SEARCH_DISTANCE: float = 2
 
-const SEARCH_EXIT_THRESHOLD: float = 0.9995
+const SEARCH_EXIT_THRESHOLD: float = 0.9996
 const SEARCH_ANGLE_CHANGE_THRESHOLD: float = 0.996
 const SEARCH_RANGE: float = deg_to_rad(90)
 const MAX_SEARCH_DISTANCE: float = 150
@@ -34,6 +34,7 @@ var tilemap_stairs: TileMapLayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var pause_movement_timer: Timer = $PauseMovementTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
+@onready var search_timer: Timer = $SearchTimer
 
 var last_seen_player_pos: Vector2
 var last_seen_player_vel: Vector2
@@ -54,6 +55,7 @@ var search_angle_modifier: float = 0
 var direction: Vector2 = Vector2.ZERO
 
 var collide: bool = false
+var was_colliding: bool = false
 
 var speed: float = NORMAL_SPEED
 
@@ -105,6 +107,7 @@ func movement() -> void:
 			elif movement_vector.length() < START_SEARCH_DISTANCE and not can_see_player:
 				current_state = States.SEARCHING
 				search_angle_modifier = 0
+				search_timer.start()
 			if touching_player:
 				if can_see_player:
 					current_state = States.ATTACKING
@@ -118,9 +121,13 @@ func movement() -> void:
 				if randf() > SEARCH_ANGLE_CHANGE_THRESHOLD:
 					search_angle_modifier = randf() * SEARCH_RANGE
 					pause_movement_timer.start(randf() * (MAX_MOVEMENT_PAUSE_TIME - MIN_MOVEMENT_PAUSE_TIME) + MIN_MOVEMENT_PAUSE_TIME)
+				if collide and not was_colliding:
+					var bounce_vector: Vector2 = get_last_slide_collision().get_normal()
+					last_seen_player_vel = velocity.bounce(bounce_vector)
+					search_angle_modifier = randf() * SEARCH_RANGE
 			else:
 				movement_vector = Vector2.ZERO
-			if randf() > SEARCH_EXIT_THRESHOLD or vector_to_last_seen_player_pos.length() > MAX_SEARCH_DISTANCE:
+			if randf() > SEARCH_EXIT_THRESHOLD or vector_to_last_seen_player_pos.length() > MAX_SEARCH_DISTANCE or search_timer.is_stopped():
 				current_state = States.IDLE
 			if can_see_player:
 				current_state = States.PURSUING
@@ -138,6 +145,7 @@ func movement() -> void:
 	
 	
 	velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_stairs), movement_vector * speed, FRICTION)
+	was_colliding = collide
 	collide = move_and_slide()
 
 
