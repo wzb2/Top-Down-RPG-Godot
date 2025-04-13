@@ -27,6 +27,7 @@ const BOUNCE_VELOCITY_THRESHOLD: float = 50
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var attack: Node2D = $Attack
 @onready var attack_animation_player: AnimationPlayer = $Attack/SliceAnimationPlayer
+@onready var attack_collision_shape: CollisionShape2D = $Attack/AttackArea2D/CollisionShape2D
 @onready var player_sprite: Sprite2D = $PlayerSprite
 
 var tilemap_floor: TileMapLayer
@@ -78,6 +79,7 @@ var jumping: bool = false
 func _ready() -> void:
 	tilemap_floor = get_tree().current_scene.tilemap_floor
 	camera = get_tree().current_scene.camera
+	attack_collision_shape.disabled = true
 	
 	velocity = Vector2.ZERO
 
@@ -126,12 +128,15 @@ func movement(_delta) -> void:
 		attack_animation_player.play("Slice")
 	
 	if attack_animation_player.is_playing():
+		attack_collision_shape.disabled = false
 		var attack_angle = direction.angle() - deg_to_rad(90)
 		attack.global_rotation = attack_angle
 		if attack_angle >= deg_to_rad(-90) and attack_angle <= deg_to_rad(180):
 			attack.z_index = 0
 		else:
 			attack.z_index = -1
+	else:
+		attack_collision_shape.disabled = true
 	
 	# sprint
 	if sprinting and not tired:

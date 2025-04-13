@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bldri7vfa8mmf"]
+[gd_scene load_steps=22 format=3 uid="uid://bldri7vfa8mmf"]
 
 [ext_resource type="Script" uid="uid://3pksvauxxi11" path="res://scripts/player.gd" id="1_7ffgw"]
 [ext_resource type="Texture2D" uid="uid://dt5fjryv4om6x" path="res://images/Guy_Spritesheet.png" id="2_qhqgy"]
@@ -164,6 +164,10 @@ nodes/TimeScale/position = Vector2(740, 80)
 nodes/output/position = Vector2(920, 80)
 node_connections = [&"TimeScale", 0, &"PlayerAnimationStates", &"output", 0, &"TimeScale"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 2.0
+height = 14.0
+
 [sub_resource type="Animation" id="Animation_qhqgy"]
 resource_name = "slice"
 length = 0.35
@@ -180,14 +184,14 @@ tracks/0/keys = {
 "values": [3, 0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_qlg0r"]
+length = 0.001
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tuyoq"]
 _data = {
+&"RESET": SubResource("Animation_qlg0r"),
 &"Slice": SubResource("Animation_qhqgy")
 }
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
-radius = 2.0
-height = 14.0
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 0
@@ -205,6 +209,7 @@ position = Vector2(0, -6)
 texture = ExtResource("2_qhqgy")
 hframes = 4
 vframes = 4
+frame = 1
 
 [node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -230,12 +235,6 @@ hframes = 2
 vframes = 2
 frame = 3
 
-[node name="SliceAnimationPlayer" type="AnimationPlayer" parent="Attack"]
-libraries = {
-&"": SubResource("AnimationLibrary_tuyoq")
-}
-speed_scale = 1.5
-
 [node name="AttackArea2D" type="Area2D" parent="Attack"]
 collision_layer = 0
 collision_mask = 4
@@ -244,5 +243,11 @@ collision_mask = 4
 position = Vector2(0, 9)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_tuyoq")
+
+[node name="SliceAnimationPlayer" type="AnimationPlayer" parent="Attack"]
+libraries = {
+&"": SubResource("AnimationLibrary_tuyoq")
+}
+speed_scale = 1.5
 
 [connection signal="body_entered" from="Attack/AttackArea2D" to="." method="_on_attack_area_2d_body_entered"]
