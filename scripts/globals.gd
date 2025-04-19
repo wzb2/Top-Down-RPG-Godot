@@ -3,14 +3,16 @@ extends Node
 class_name  Globals
 
 
-static func update_proportional_controller_float(current: float, setpoint: float, rate: float, _delta: float):
+const ENEMY_COLLISION_LAYER: int = 2
+
+static func update_proportional_controller_float(current: float, setpoint: float, rate: float, _delta: float) -> float:
 	var error: float = setpoint - current
 	var new_val: float = current + error * rate * _delta
 	if abs(error) < 0.001:
 		new_val = setpoint
 	return new_val
 
-static func update_proportional_controller_vector(current: Vector2, setpoint: Vector2, rate: float, _delta: float):
+static func update_proportional_controller_vector(current: Vector2, setpoint: Vector2, rate: float, _delta: float) -> Vector2:
 	var error: Vector2 = setpoint - current
 	var new_val: Vector2 = current + error * rate * _delta
 	if error.length() < 0.001:

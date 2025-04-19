@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ca7wooip2yyax"]
+[gd_scene load_steps=15 format=3 uid="uid://ca7wooip2yyax"]
 
 [ext_resource type="Texture2D" uid="uid://rcoo8j7yja5m" path="res://images/Spiky_Spritesheet.png" id="1_ujxy8"]
 [ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://scripts/spiky.gd" id="1_ul80s"]
@@ -97,10 +97,15 @@ blend_point_3/node = SubResource("AnimationNodeAnimation_f3msb")
 blend_point_3/pos = Vector2(-0.7, 0)
 blend_mode = 1
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ul80s"]
+load_path = "res://.godot/imported/Shadows.png-7bef5b9f514b84ab56c1b0e548892ff1.ctex"
+
 [node name="Spiky" type="CharacterBody2D"]
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_ul80s")
+hp = 2.0
+metadata/_custom_type_script = "uid://ncjv5cinpppi"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -2.5)
@@ -136,3 +141,18 @@ one_shot = true
 [node name="SearchTimer" type="Timer" parent="."]
 wait_time = 20.0
 one_shot = true
+
+[node name="InvincibilityTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.0980392)
+z_index = -1
+position = Vector2(0, -7)
+texture = SubResource("CompressedTexture2D_ul80s")
+hframes = 2
+vframes = 2
+
+[connection signal="damaged" from="." to="." method="_on_damaged"]
+[connection signal="timeout" from="InvincibilityTimer" to="." method="_on_invincibility_timer_timeout"]

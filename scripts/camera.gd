@@ -15,12 +15,10 @@ const BUMP_DURATION: float = 0.05
 var zoom_setpoint: Vector2 = Vector2(1, 1)
 var zooming: bool = false
 
-var player: Player
+@onready var player: Player = get_tree().current_scene.player
 @onready var bump_timer: Timer = $BumpTimer
 
 func _ready() -> void:
-	player = get_tree().current_scene.player
-	
 	position = player.position
 	drag_horizontal_enabled = false
 	drag_vertical_enabled = false
@@ -39,7 +37,7 @@ func _process(_delta: float) -> void:
 	zoom = Globals.update_proportional_controller_vector(zoom, zoom_setpoint, ZOOM_SPEED, _delta)
 
 
-func update_pos():
+func update_pos() -> void:
 		# update camera position
 	if zooming:
 		position = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
@@ -53,11 +51,11 @@ func update_pos():
 		zoom_setpoint = Vector2(1, 1)
 		position_smoothing_speed = NORMAL_SMOOTHING_SPEED
 
-func update_camera_bump():
+func update_camera_bump() -> void:
 	if player.collide && player.velocity.length() > player.BUMP_VELOCITY_THRESHOLD:
 		camera_bump(player.velocity * BUMP_MULTIPLIER, BUMP_DURATION, Vector2(0.2, 0.2))
 
-func camera_bump(vector: Vector2, duration: float, min_percent: Vector2 = Vector2.ZERO):
+func camera_bump(vector: Vector2, duration: float, min_percent: Vector2 = Vector2.ZERO) -> void:
 	var new_vector: Vector2 = vector * 2
 	new_vector.x *= randf()
 	new_vector.y *= randf()

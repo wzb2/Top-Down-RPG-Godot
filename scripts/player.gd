@@ -3,36 +3,47 @@ extends CharacterBody2D
 class_name Player
 
 
-const FRICTION: float = 0.8
+const FRICTION: float = 0.85
 
-const SPEED: float = 8
-const DASH_SPEED_MULTIPLIER: float = 75
+const NORMAL_SPEED: float = 8
+const TIRED_SPEED: float = 5
+const DASH_SPEED_MULTIPLIER: float = 80
 const SPRINT_SPEED_MULTIPLIER: float = 1.75
 
 const MAX_VELOCITY: float = 500
 
 const PLAYER_ANIMATION_SPEED: float = 0.01
 
-const STAMINA_REGEN_REDUCTION_MULTIPLIER: float = 0.1
+const STAMINA_REGEN_REDUCTION_MULTIPLIER: float = 0.07
 const TIRED_RESET_PERCENTAGE_THRESHOLD: float = 0.35
 const STAMINA_REGEN_RATE: float = 20
 const MAX_STAMNA: float = 100
+const SPRINT_STAMINA_DECREASE: float = 0.2
 
 const MAX_HP: float = 100
+
+const DAMAGE: float = 1
+const TIRED_DAMAGE: float = 0.2
+const KNOCKBACK: float = 200
+const TIRED_KNOCKBACK: float = 50
 
 const BUMP_VELOCITY_THRESHOLD: float = 60
 const BUMP_VELOCITY_MULTIPLIER: float = 0.5
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
+
+const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var attack: Node2D = $Attack
 @onready var attack_animation_player: AnimationPlayer = $Attack/SliceAnimationPlayer
 @onready var attack_collision_shape: CollisionShape2D = $Attack/AttackArea2D/CollisionShape2D
 @onready var player_sprite: Sprite2D = $PlayerSprite
+@onready var slice_sprite: Sprite2D = $Attack/Slice
+@onready var attack_wall_raycast: RayCast2D = $AttackRayCast2D
 
-var tilemap_floor: TileMapLayer
+@onready var tilemap_floor: TileMapLayer = get_tree().current_scene.tilemap_floor
 
-var camera: Camera
+@onready var camera: Camera = get_tree().current_scene.camera
 
 var movement_vector: Vector2 = Vector2.ZERO
 var direction: Vector2 = Vector2.DOWN
@@ -43,6 +54,14 @@ var collide: bool = false
 var sprinting: bool = false
 var attacking: bool = false
 var tired: bool = false
+
+var speed: float:
+	get():
+		if tired:
+			return TIRED_SPEED
+		else:
+			return NORMAL_SPEED
+
 var stamina: float = MAX_STAMNA:
 	set(value):
 		if value > MAX_STAMNA * TIRED_RESET_PERCENTAGE_THRESHOLD and tired:
@@ -77,8 +96,6 @@ var jumping: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	tilemap_floor = get_tree().current_scene.tilemap_floor
-	camera = get_tree().current_scene.camera
 	attack_collision_shape.disabled = true
 	
 	velocity = Vector2.ZERO
@@ -89,7 +106,6 @@ func _physics_process(_delta: float) -> void:
 	jump_and_floor_damage_update()
 	player_animation()
 	
-
 
 
 
@@ -107,7 +123,7 @@ func update_inputs() -> void:
 
 
 func movement(_delta) -> void:
-	# bouncce off wall
+	# bounce off wall
 	if collide and velocity.length() > BOUNCE_VELOCITY_THRESHOLD:
 		var bounce_vector: Vector2 = get_last_slide_collision().get_normal()
 		var bounced_vel: Vector2 = unmodified_velocity.bounce(bounce_vector)
@@ -121,9 +137,8 @@ func movement(_delta) -> void:
 	
 	# slice animation and dash
 	if attacking:
-		if movement_vector and not tired:
-			stamina -= 5
-			movement_vector *= DASH_SPEED_MULTIPLIER
+		if not tired:
+			movement_vector += direction * DASH_SPEED_MULTIPLIER
 		
 		attack_animation_player.play("Slice")
 	
@@ -140,17 +155,17 @@ func movement(_delta) -> void:
 	
 	# sprint
 	if sprinting and not tired:
-		stamina -= 0.2 * _delta * 60
+		stamina -= SPRINT_STAMINA_DECREASE * _delta * 60
 		movement_vector *= SPRINT_SPEED_MULTIPLIER
 	
 	unmodified_velocity = Globals.velocity_update(unmodified_velocity, movement_vector, FRICTION)
 	var point_quary_params: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
 	point_quary_params.position = position
-	point_quary_params.collision_mask = 2
+	point_quary_params.collision_mask = Globals.ENEMY_COLLISION_LAYER
 	var is_on_slope: bool = not get_world_2d().direct_space_state.intersect_point(point_quary_params, 1).is_empty()
-	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * SPEED
+	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * speed
 	if collide:
-		velocity *= 0.8
+		velocity *= COLLIDE_VELOCITY_MULTIPLIER
 	
 	collide = move_and_slide()
 	
@@ -162,6 +177,8 @@ func jump_and_floor_damage_update():
 		on_ground = false
 	
 	if not on_ground:
+		attack_collision_shape.disabled = true # possibly replace with an attacking in air state for flying enemies?
+		attack_animation_player.stop()
 		current_jump_velocity -= JUMP_GRAVITY
 		current_jump_height -= current_jump_velocity
 		if current_jump_height > 0:
@@ -189,10 +206,20 @@ func player_animation() -> void:
 
 
 
-func damage(amount):
+func damage(amount: float):
 	hp -= amount
 	camera.camera_bump(Vector2(0.15, 0.15) * amount, 0.05, Vector2(0.05, 0.05))
 
 
-func _on_attack_area_2d_body_entered(body: Node2D) -> void:
-	body.queue_free()
+func _on_attack_area_2d_body_entered(body: Enemy) -> void:
+	attack_wall_raycast.target_position = to_local(body.position)
+	attack_wall_raycast.force_raycast_update()
+	
+	camera.camera_bump(Vector2(0.5, 0.5), 0.05, Vector2(0.1, 0.1))
+	
+	var new_knockback: float = TIRED_KNOCKBACK if tired else KNOCKBACK
+	var new_damage: float = TIRED_DAMAGE if tired else DAMAGE
+	if not body.invincible and not attack_wall_raycast.is_colliding():
+		body.velocity += direction * new_knockback
+		body.velocity += velocity.rotated(deg_to_rad(randf() * -60))
+		body.damage(new_damage)

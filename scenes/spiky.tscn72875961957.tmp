@@ -1,0 +1,158 @@
+[gd_scene load_steps=15 format=3 uid="uid://ca7wooip2yyax"]
+
+[ext_resource type="Texture2D" uid="uid://rcoo8j7yja5m" path="res://images/Spiky_Spritesheet.png" id="1_ujxy8"]
+[ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://scripts/spiky.gd" id="1_ul80s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ul80s"]
+radius = 2.5
+
+[sub_resource type="Animation" id="Animation_riajg"]
+resource_name = "Back"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_rf22r"]
+resource_name = "Front"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_7r4fj"]
+resource_name = "Left"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_4iye5"]
+resource_name = "Right"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_66uw5"]
+_data = {
+&"Back": SubResource("Animation_riajg"),
+&"Front": SubResource("Animation_rf22r"),
+&"Left": SubResource("Animation_7r4fj"),
+&"Right": SubResource("Animation_4iye5")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hnjpl"]
+animation = &"Front"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a68l4"]
+animation = &"Back"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2ewgb"]
+animation = &"Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f3msb"]
+animation = &"Left"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_2xyks"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_hnjpl")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_a68l4")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_2ewgb")
+blend_point_2/pos = Vector2(0.7, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_f3msb")
+blend_point_3/pos = Vector2(-0.7, 0)
+blend_mode = 1
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ul80s"]
+load_path = "res://.godot/imported/Shadows.png-7bef5b9f514b84ab56c1b0e548892ff1.ctex"
+
+[node name="Spiky" type="CharacterBody2D"]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_ul80s")
+hp = 2.0
+metadata/_custom_type_script = "uid://ncjv5cinpppi"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -2.5)
+texture = ExtResource("1_ujxy8")
+hframes = 4
+frame = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2.5)
+shape = SubResource("CircleShape2D_ul80s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_66uw5")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendSpace2D_2xyks")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/blend_position = Vector2(0, 0)
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(0, -2.5)
+target_position = Vector2(0, 0)
+
+[node name="PauseMovementTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AttackCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SearchTimer" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+
+[node name="InvincibilityTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.0980392)
+z_index = -1
+position = Vector2(0, -7)
+texture = SubResource("CompressedTexture2D_ul80s")
+hframes = 2
+vframes = 2
+
+[connection signal="damaged" from="." to="." method="_on_damaged"]
+[connection signal="timeout" from="InvincibilityTimer" to="." method="_on_invincibility_timer_timeout"]

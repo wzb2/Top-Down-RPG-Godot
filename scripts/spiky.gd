@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Enemy
 
 class_name Spiky
 
@@ -25,23 +25,24 @@ const STOP_ATTACK_START_PURSUIT_DISTANCE: float = 25
 const LUNGE_SPEED_MULTIPLIER: float = 1
 const BACK_SPEED_MULTIPLIER: float = 0.2
 
-const DAMAGE: float = 5
+const DAMAGE: float = 3
+const KNOCKBACK: float = 0.1
+const MAX_PLAYER_JUMP_HEIGHT_TO_HIT: float = 5
 
-var player: Player
-var tilemap_stairs: TileMapLayer
 
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var pause_movement_timer: Timer = $PauseMovementTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 @onready var search_timer: Timer = $SearchTimer
+@onready var invincibility_timer: Timer = $InvincibilityTimer
+@onready var sprite: Sprite2D = $Sprite2D
 
 var last_seen_player_pos: Vector2
 var last_seen_player_vel: Vector2
 
 var vector_to_player: Vector2
 var vector_to_last_seen_player_pos: Vector2
-
 
 
 var movement_vector: Vector2 = Vector2.ZERO
@@ -52,7 +53,7 @@ var search_angle_modifier: float = 0
 
 
 
-var direction: Vector2 = Vector2.ZERO
+var direction: Vector2 = Vector2.DOWN
 
 var collide: bool = false
 var was_colliding: bool = false
@@ -64,14 +65,14 @@ var current_state: States = States.IDLE
 
 
 func _ready() -> void:
-	player = get_tree().current_scene.player
-	tilemap_stairs = get_tree().current_scene.tilemap_floor
-	
 	last_seen_player_pos = player.position
 	last_seen_player_vel = player.velocity
-
+	
 	vector_to_player = player.position - position
 	vector_to_last_seen_player_pos = last_seen_player_pos - position
+	
+	raycast.target_position = vector_to_player
+	raycast.force_raycast_update()
 
 
 func _physics_process(_delta: float) -> void:
@@ -80,11 +81,12 @@ func _physics_process(_delta: float) -> void:
 
 
 
-func movement() -> void:	
+
+func movement() -> void:
 	vector_to_player = player.position - position
 	vector_to_last_seen_player_pos = last_seen_player_pos - position
 	
-	raycast.target_position = player.position - position
+	raycast.target_position = vector_to_player
 	can_see_player = not raycast.is_colliding()
 	var touching_player: bool = vector_to_player.length() < MIN_PURSUIT_DISTANCE
 	
@@ -135,24 +137,37 @@ func movement() -> void:
 		States.ATTACKING:
 			if attack_cooldown_timer.is_stopped():
 				movement_vector = vector_to_player.normalized() * LUNGE_SPEED_MULTIPLIER
-				if touching_player:
+				if touching_player and hp > 0 and invincibility_timer.is_stopped() and player.current_jump_height < MAX_PLAYER_JUMP_HEIGHT_TO_HIT:
 					attack_cooldown_timer.start()
 					player.damage(DAMAGE)
+					player.unmodified_velocity += velocity * KNOCKBACK
 			else:
 				movement_vector = -vector_to_player.normalized() * BACK_SPEED_MULTIPLIER
 			if vector_to_player.length() > STOP_ATTACK_START_PURSUIT_DISTANCE or not can_see_player:
 				current_state = States.PURSUING
 	
 	
-	velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_stairs), movement_vector * speed, FRICTION)
+	velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_floor), movement_vector * speed, FRICTION)
 	was_colliding = collide
 	collide = move_and_slide()
 
 
-func animation():
+func animation() -> void:
 	if movement_vector:# and not current_state == States.ATTACKING:
 		if current_state == States.ATTACKING:
 			direction = vector_to_player.normalized()
 		else:
 			direction = velocity.normalized()
 	animation_tree.set("parameters/blend_position", direction)
+	
+
+
+func _on_damaged() -> void:
+	invincibility_timer.start()
+	invincible = true
+	sprite.modulate = Color(5, 5, 5)
+
+
+func _on_invincibility_timer_timeout() -> void:
+	invincible = false
+	sprite.modulate = Color(1, 1, 1)

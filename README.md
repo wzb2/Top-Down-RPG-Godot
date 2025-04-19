@@ -6,7 +6,7 @@
  - [ ] Inventory system
  - [ ] HP regen
  - [ ] Fix bounce?
- - [ ] Actual attack
+ - [x] Actual attack
 ### HUD
  - [ ] HUD
  - [ ] Death scene
