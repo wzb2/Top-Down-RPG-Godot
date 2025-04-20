@@ -2,13 +2,19 @@ extends EnemySpawner
 
 class_name TimeAndDistanceSingleEnemySpawner
 
-@export var min_spawn_distance: float = 10
-@export var min_spawn_time: float = 10
+@export var min_spawn_distance: float = 200
+@export var min_spawn_time: float = 20
+@export var spawn_enemy_on_start: bool = true
 
 @onready var timer: Timer = $Timer
 
 var player_far_enough: bool = false
-var spawn_time_reached: bool = true
+var spawn_time_reached: bool = false
+
+func _ready() -> void:
+	if spawn_enemy_on_start:
+		super._ready()
+		spawn_enemy()
 
 func _process(_delta: float) -> void:
 	if abs(player.position - position).length() > min_spawn_distance: # far enough

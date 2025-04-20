@@ -7,11 +7,12 @@ const FRICTION: float = 0.8
 const NORMAL_SPEED: float = 6
 const SEARCH_SPEED: float = 3
 
-const AGRO_DISTANCE: float = 150
+const AGRO_DISTANCE: float = 100
 
 const STOP_PURSUIT_DISTANCE: float = 300
 const MIN_PURSUIT_DISTANCE: float = 8
 const START_SEARCH_DISTANCE: float = 2
+const GO_HOME_DISTANCE: float = 600
 
 const SEARCH_EXIT_THRESHOLD: float = 0.9996
 const SEARCH_ANGLE_CHANGE_THRESHOLD: float = 0.996
@@ -36,6 +37,7 @@ const MAX_PLAYER_JUMP_HEIGHT_TO_HIT: float = 5
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 @onready var search_timer: Timer = $SearchTimer
 @onready var invincibility_timer: Timer = $InvincibilityTimer
+@onready var go_home_timer: Timer = $GoHomeTimer
 @onready var sprite: Sprite2D = $Sprite2D
 
 var last_seen_player_pos: Vector2
@@ -61,7 +63,15 @@ var was_colliding: bool = false
 var speed: float = NORMAL_SPEED
 
 enum States {IDLE, PURSUING, SEARCHING, ATTACKING}
-var current_state: States = States.IDLE
+var current_state: States = States.IDLE:
+	set(value):
+		match (value):
+			States.IDLE:
+				go_home_timer.start()
+			States.SEARCHING:
+				search_angle_modifier = 0
+				search_timer.start()
+		current_state = value
 
 
 func _ready() -> void:
@@ -78,7 +88,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	movement()
 	animation()
-
+	
 
 
 
@@ -95,7 +105,9 @@ func movement() -> void:
 			movement_vector = Vector2.ZERO
 			if can_see_player and vector_to_player.length() < AGRO_DISTANCE:
 				current_state = States.PURSUING
-				
+			if vector_to_player.length() > GO_HOME_DISTANCE and go_home_timer.is_stopped():
+				position = spawner.position
+			
 		States.PURSUING:
 			speed = NORMAL_SPEED
 			if can_see_player:
@@ -108,8 +120,6 @@ func movement() -> void:
 				current_state = States.IDLE
 			elif movement_vector.length() < START_SEARCH_DISTANCE and not can_see_player:
 				current_state = States.SEARCHING
-				search_angle_modifier = 0
-				search_timer.start()
 			if touching_player:
 				if can_see_player:
 					current_state = States.ATTACKING

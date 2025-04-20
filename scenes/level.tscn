@@ -826,9 +826,7 @@ tile_set = SubResource("TileSet_2r41h")
 position = Vector2(81, 50)
 
 [node name="TimeAndDistanceSingleEnemySpawner" parent="TileMap" instance=ExtResource("4_ppgk2")]
-position = Vector2(114, -82)
-min_spawn_distance = 100.0
-min_spawn_time = 5.0
+position = Vector2(113, -86)
 enemy_scene = ExtResource("5_ppgk2")
 
 [node name="Camera" parent="." instance=ExtResource("3_mx8sn")]

@@ -146,6 +146,10 @@ one_shot = true
 wait_time = 0.2
 one_shot = true
 
+[node name="GoHomeTimer" type="Timer" parent="."]
+wait_time = 30.0
+one_shot = true
+
 [node name="ShadowSprite" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.0980392)
 z_index = -1
