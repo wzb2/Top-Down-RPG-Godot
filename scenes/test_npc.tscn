@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bh7mo4md4gu8n"]
+
+[ext_resource type="Script" uid="uid://neh27htwr32y" path="res://scripts/npc.gd" id="1_upkiv"]
+[ext_resource type="PackedScene" uid="uid://cc130nc622hsx" path="res://scenes/dialog_box.tscn" id="2_a1j51"]
+[ext_resource type="Texture2D" uid="uid://dnimcq80u6rp2" path="res://images/thing_spritesheet.png" id="2_fohsx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1j51"]
+size = Vector2(14, 14)
+
+[node name="TestNpc" type="CharacterBody2D" node_paths=PackedStringArray("dialog_box")]
+collision_layer = 8
+script = ExtResource("1_upkiv")
+dialog_box = NodePath("DialogBox")
+metadata/_custom_type_script = "uid://neh27htwr32y"
+
+[node name="DialogBox" parent="." instance=ExtResource("2_a1j51")]
+dialog_tree = "res://npc_dialog/test.json"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("2_fohsx")
+hframes = 16
+vframes = 16
+frame = 40
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_a1j51")

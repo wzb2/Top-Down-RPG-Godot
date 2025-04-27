@@ -1,0 +1,93 @@
+extends CanvasLayer
+
+class_name DialogBox
+
+signal dialog_ended(branch: int)
+
+@export_file("*.json") var dialog_tree: String
+
+@onready var player: Player = get_tree().current_scene.player
+
+@onready var name_label: Label = $ColorRect/NameLabel
+@onready var text_label: Label = $ColorRect/TextLabel
+@onready var answer_label: Label = $ColorRect/AnswerLabel
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+@onready var dialog_data: Array = load_dialog()
+
+var current_dialog_branch_index: int = 0
+var current_dialog_index: int = 0
+
+#func _ready() -> void:
+	#start_dialog()
+
+func load_dialog() -> Array:
+	var file = FileAccess.open(dialog_tree, FileAccess.READ)
+	return JSON.parse_string(file.get_as_text())
+	
+
+func set_name_label(npc_name: String) -> void:
+	name_label.text = npc_name
+	
+func set_text_label(text: String, text_animation_speed: float = 3) -> void:
+	text_label.text = text
+	animation_player.play("typewriter", -1, text_animation_speed)
+	answer_label.hide()
+	
+func set_answer_label(options: Array) -> void:
+	var string: String = ""
+	for i in len(options):
+		string += "[" + str(i + 1) + "] "
+		string += options[i]["text"] + "   "
+	answer_label.text = string
+
+func get_current_dialog_branch() -> Array:
+	return dialog_data[current_dialog_branch_index]
+	
+func update_labels() -> void:
+	set_name_label(get_current_dialog_branch()[current_dialog_index]["name"])
+	set_text_label(get_current_dialog_branch()[current_dialog_index]["text"])
+	set_answer_label(get_current_dialog_branch()[current_dialog_index]["options"])
+
+
+func start_dialog() -> void:
+	show()
+	player.set_process_input(false)
+	current_dialog_branch_index = 0
+	current_dialog_index = 0
+	update_labels()
+
+func end_dialog() -> void:
+	hide()
+	player.set_process_input(true)
+
+func change_dialog(option_pressed_index: int) -> void:
+	var options: Array = get_current_dialog_branch()[current_dialog_index]["options"]
+	if option_pressed_index >= len(options):
+		return
+	var option_data: Dictionary = options[option_pressed_index]
+	var new_branch = option_data.get("go_to_index")
+	
+	if new_branch:
+		current_dialog_branch_index = new_branch
+		current_dialog_index = 0
+	else:
+		current_dialog_index += 1
+		if current_dialog_index >= len(get_current_dialog_branch()):
+			end_dialog()
+			return
+	
+	update_labels()
+
+func _input(_event: InputEvent) -> void:
+	if visible and answer_label.visible:
+		if Input.is_action_just_pressed("dialog 1"):
+			change_dialog(0)
+		elif Input.is_action_just_pressed("dialog 2"):
+			change_dialog(1)
+		elif Input.is_action_just_pressed("dialog 3"):
+			change_dialog(2)
+
+func _process(_delta: float) -> void:
+	if not animation_player.is_playing():
+		answer_label.show()

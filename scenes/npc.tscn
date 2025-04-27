@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dm1f4ps8o0ktj"]
+
+[ext_resource type="Script" uid="uid://neh27htwr32y" path="res://scripts/npc.gd" id="1_nh2m4"]
+
+[node name="NPC" type="CharacterBody2D"]
+collision_layer = 8
+script = ExtResource("1_nh2m4")
+metadata/_custom_type_script = "uid://b6bif8oranvkr"
+
+[connection signal="interact" from="." to="." method="_on_interact"]

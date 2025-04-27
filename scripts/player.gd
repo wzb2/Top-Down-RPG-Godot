@@ -27,6 +27,8 @@ const TIRED_DAMAGE: float = 0.2
 const KNOCKBACK: float = 200
 const TIRED_KNOCKBACK: float = 50
 
+const INTERACT_DISTANCE: float = 24
+
 const BUMP_VELOCITY_THRESHOLD: float = 60
 const BUMP_VELOCITY_MULTIPLIER: float = 0.5
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
@@ -40,6 +42,7 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 @onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var slice_sprite: Sprite2D = $Attack/Slice
 @onready var attack_wall_raycast: RayCast2D = $AttackRayCast2D
+@onready var NPC_raycast: RayCast2D = $NPCRayCast2D
 
 @onready var tilemap_floor: TileMapLayer = get_tree().current_scene.tilemap_floor
 
@@ -52,7 +55,6 @@ var unmodified_velocity: Vector2 = Vector2.ZERO
 var collide: bool = false
 
 var sprinting: bool = false
-var attacking: bool = false
 var tired: bool = false
 
 var speed: float:
@@ -91,7 +93,6 @@ var on_ground: bool = true
 var current_jump_height: float = 0
 var current_jump_velocity: float = 0
 
-var jumping: bool = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -109,16 +110,27 @@ func _physics_process(_delta: float) -> void:
 
 
 
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_pressed("jump"):
+		jump()
+	if Input.is_action_just_pressed("attack"):
+		if not tired:
+			unmodified_velocity += direction * DASH_SPEED_MULTIPLIER
+		attack_animation_player.play("Slice")
+	if Input.is_action_just_pressed("interact"):
+		NPC_raycast.target_position = direction * INTERACT_DISTANCE
+		NPC_raycast.force_raycast_update()
+		if NPC_raycast.is_colliding():
+			var obj: InteractableObject = NPC_raycast.get_collider()
+			obj.interact.emit()
 
 func update_inputs() -> void:
-	sprinting = Input.is_action_pressed("sprint")
-	attacking = Input.is_action_just_pressed("attack")
-	jumping = Input.is_action_pressed("jump")
-	
-	movement_vector = Vector2(
-		Input.get_action_strength("right") - Input.get_action_strength("left"),
-		Input.get_action_strength("down") - Input.get_action_strength("up")
-	).normalized()
+	if is_processing_input():
+		sprinting = Input.is_action_pressed("sprint")
+		movement_vector = Input.get_vector("left", "right", "up", "down")
+	else:
+		sprinting = false
+		movement_vector = Vector2.ZERO
 
 
 
@@ -135,13 +147,7 @@ func movement(_delta) -> void:
 	var stamina_increase: float = 1 - unmodified_velocity.length() * STAMINA_REGEN_REDUCTION_MULTIPLIER
 	stamina += stamina_increase * (_delta * STAMINA_REGEN_RATE)
 	
-	# slice animation and dash
-	if attacking:
-		if not tired:
-			movement_vector += direction * DASH_SPEED_MULTIPLIER
-		
-		attack_animation_player.play("Slice")
-	
+	# slice depth sorting and collision shape toggle
 	if attack_animation_player.is_playing():
 		attack_collision_shape.disabled = false
 		var attack_angle = direction.angle() - deg_to_rad(90)
@@ -172,12 +178,8 @@ func movement(_delta) -> void:
  
 
 func jump_and_floor_damage_update():
-	if on_ground and jumping:
-		current_jump_velocity = JUMP_VELOCITY
-		on_ground = false
-	
 	if not on_ground:
-		attack_collision_shape.disabled = true # possibly replace with an attacking in air state for flying enemies?
+		attack_collision_shape.disabled = true # possibly replace with an attacking in air state for flying enemies? or just have the enemy use the player jump height
 		attack_animation_player.stop()
 		current_jump_velocity -= JUMP_GRAVITY
 		current_jump_height -= current_jump_velocity
@@ -204,6 +206,11 @@ func player_animation() -> void:
 	
 
 
+
+func jump():
+	if on_ground:
+		current_jump_velocity = JUMP_VELOCITY
+		on_ground = false
 
 
 func damage(amount: float):

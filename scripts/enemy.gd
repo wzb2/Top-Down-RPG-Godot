@@ -11,6 +11,9 @@ signal damaged
 var invincible: bool = false
 var spawner: EnemySpawner = null
 
+func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+
 func damage(amount: float) -> void:
 	if not invincible:
 		hp -= amount

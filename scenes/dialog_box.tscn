@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3 uid="uid://cc130nc622hsx"]
+
+[ext_resource type="Script" uid="uid://dvnfpnwq3qi8f" path="res://scripts/dialog_box.gd" id="1_xvd2c"]
+
+[sub_resource type="Animation" id="Animation_tihiy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect/TextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_xvd2c"]
+resource_name = "typewriter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect/TextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_df88m"]
+_data = {
+&"RESET": SubResource("Animation_tihiy"),
+&"typewriter": SubResource("Animation_xvd2c")
+}
+
+[node name="DialogBox" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_xvd2c")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 63.0
+offset_top = 106.0
+offset_right = 218.0
+offset_bottom = 155.0
+color = Color(0.266667, 0.266667, 0.266667, 0.878431)
+
+[node name="NameLabel" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 67.0
+offset_bottom = 15.0
+theme_override_font_sizes/font_size = 10
+text = "Name"
+
+[node name="TextLabel" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = 153.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.912254, 0.929252, 0.652879, 1)
+theme_override_font_sizes/font_size = 7
+text = "Text..."
+
+[node name="AnswerLabel" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 35.0
+offset_right = 113.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 8
+text = "Answer"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_df88m")
+}

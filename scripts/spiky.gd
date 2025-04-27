@@ -28,7 +28,7 @@ const BACK_SPEED_MULTIPLIER: float = 0.2
 
 const DAMAGE: float = 3
 const KNOCKBACK: float = 0.1
-const MAX_PLAYER_JUMP_HEIGHT_TO_HIT: float = 5
+const MAX_PLAYER_JUMP_HEIGHT_TO_HIT: float = 2
 
 
 @onready var raycast: RayCast2D = $RayCast2D
@@ -105,8 +105,9 @@ func movement() -> void:
 			movement_vector = Vector2.ZERO
 			if can_see_player and vector_to_player.length() < AGRO_DISTANCE:
 				current_state = States.PURSUING
-			if vector_to_player.length() > GO_HOME_DISTANCE and go_home_timer.is_stopped():
-				position = spawner.position
+			if spawner:
+				if vector_to_player.length() > GO_HOME_DISTANCE and go_home_timer.is_stopped():
+					position = spawner.position
 			
 		States.PURSUING:
 			speed = NORMAL_SPEED
@@ -147,7 +148,7 @@ func movement() -> void:
 		States.ATTACKING:
 			if attack_cooldown_timer.is_stopped():
 				movement_vector = vector_to_player.normalized() * LUNGE_SPEED_MULTIPLIER
-				if touching_player and hp > 0 and invincibility_timer.is_stopped() and player.current_jump_height < MAX_PLAYER_JUMP_HEIGHT_TO_HIT:
+				if touching_player and hp > 0 and invincibility_timer.is_stopped() and abs(player.current_jump_height) < MAX_PLAYER_JUMP_HEIGHT_TO_HIT:
 					attack_cooldown_timer.start()
 					player.damage(DAMAGE)
 					player.unmodified_velocity += velocity * KNOCKBACK
