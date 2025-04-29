@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://10d2gtwagtuy"]
+
+[ext_resource type="Script" uid="uid://cs2lb1qng0rr5" path="res://scripts/wander.gd" id="1_3gtqx"]
+
+[node name="WanderComponent" type="Node2D"]
+script = ExtResource("1_3gtqx")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true

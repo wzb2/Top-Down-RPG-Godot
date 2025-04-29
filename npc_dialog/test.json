@@ -1,12 +1,28 @@
 [
 	[
-		{"name": "Bob", "text": "Hello!", "options": [{"text": "Next"}]},
-		{"name": "Bob", "text": "Do you like cheese?", "options": [{"text": "Yes", "go_to_index": 1}, {"text": "No", "go_to_index": 2}]}
+		[
+			{"name": "Bob", "text": "Hello!", "options": [{"text": "Next"}]},
+			{"name": "Bob", "text": "Do you like cheese?", "options": [{"text": "Yes", "go_to_branch_index": 1}, {"text": "No", "go_to_branch_index": 2}]}
+		],
+		[
+			{"name": "Bob", "text": "Yay!", "options": [{"text": "Bye", "go_to_tree_index": 1}]}
+		],
+		[
+			{"name": "Bob", "text": "How dare you", "options": [{"text": "Bye", "go_to_tree_index": 2}]}
+		]
 	],
+	
+	
 	[
-		{"name": "Bob", "text": "Yay!", "options": [{"text": "Bye"}]}
+		[
+			{"name": "Bob", "text": "Yee!", "options": [{"text": "Bye"}]}
+		]
 	],
+	
+	
 	[
-		{"name": "Bob", "text": "How dare you", "options": [{"text": "Bye"}]}
+		[
+			{"name": "Bob", "text": "You stikny", "options": [{"text": "Ok"}]}
+		]
 	]
 ]

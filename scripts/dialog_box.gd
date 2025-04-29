@@ -2,9 +2,12 @@ extends CanvasLayer
 
 class_name DialogBox
 
-signal dialog_ended(branch: int)
+signal dialog_ended(tree: int, branch: int)
 
-@export_file("*.json") var dialog_tree: String
+@export_file("*.json") var dialog_path: String:
+	set(value):
+		dialog_path = value
+		dialog_data = load_dialog()
 
 @onready var player: Player = get_tree().current_scene.player
 
@@ -15,6 +18,7 @@ signal dialog_ended(branch: int)
 
 @onready var dialog_data: Array = load_dialog()
 
+var current_dialog_tree_index: int = 0
 var current_dialog_branch_index: int = 0
 var current_dialog_index: int = 0
 
@@ -22,16 +26,16 @@ var current_dialog_index: int = 0
 	#start_dialog()
 
 func load_dialog() -> Array:
-	var file = FileAccess.open(dialog_tree, FileAccess.READ)
+	var file = FileAccess.open(dialog_path, FileAccess.READ)
 	return JSON.parse_string(file.get_as_text())
-	
+
 
 func set_name_label(npc_name: String) -> void:
 	name_label.text = npc_name
 	
-func set_text_label(text: String, text_animation_speed: float = 3) -> void:
+func set_text_label(text: String, text_animation_speed: float = 50) -> void:
 	text_label.text = text
-	animation_player.play("typewriter", -1, text_animation_speed)
+	animation_player.play("typewriter", -1, text_animation_speed / len(text))
 	answer_label.hide()
 	
 func set_answer_label(options: Array) -> void:
@@ -42,7 +46,7 @@ func set_answer_label(options: Array) -> void:
 	answer_label.text = string
 
 func get_current_dialog_branch() -> Array:
-	return dialog_data[current_dialog_branch_index]
+	return dialog_data[current_dialog_tree_index][current_dialog_branch_index]
 	
 func update_labels() -> void:
 	set_name_label(get_current_dialog_branch()[current_dialog_index]["name"])
@@ -60,13 +64,15 @@ func start_dialog() -> void:
 func end_dialog() -> void:
 	hide()
 	player.set_process_input(true)
+	dialog_ended.emit(current_dialog_tree_index, current_dialog_branch_index)
 
 func change_dialog(option_pressed_index: int) -> void:
 	var options: Array = get_current_dialog_branch()[current_dialog_index]["options"]
 	if option_pressed_index >= len(options):
 		return
 	var option_data: Dictionary = options[option_pressed_index]
-	var new_branch = option_data.get("go_to_index")
+	var new_branch = option_data.get("go_to_branch_index")
+	var new_tree = option_data.get("go_to_tree_index")
 	
 	if new_branch:
 		current_dialog_branch_index = new_branch
@@ -74,6 +80,8 @@ func change_dialog(option_pressed_index: int) -> void:
 	else:
 		current_dialog_index += 1
 		if current_dialog_index >= len(get_current_dialog_branch()):
+			if new_tree:
+				current_dialog_tree_index = new_tree
 			end_dialog()
 			return
 	

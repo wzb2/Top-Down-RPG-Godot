@@ -1,20 +1,25 @@
-[gd_scene load_steps=5 format=3 uid="uid://bh7mo4md4gu8n"]
+[gd_scene load_steps=7 format=3 uid="uid://bh7mo4md4gu8n"]
 
-[ext_resource type="Script" uid="uid://neh27htwr32y" path="res://scripts/npc.gd" id="1_upkiv"]
+[ext_resource type="Script" uid="uid://bdy5a3shbfvyu" path="res://scripts/test_npc.gd" id="1_a1j51"]
 [ext_resource type="PackedScene" uid="uid://cc130nc622hsx" path="res://scenes/dialog_box.tscn" id="2_a1j51"]
 [ext_resource type="Texture2D" uid="uid://dnimcq80u6rp2" path="res://images/thing_spritesheet.png" id="2_fohsx"]
+[ext_resource type="PackedScene" uid="uid://10d2gtwagtuy" path="res://scenes/wander_component.tscn" id="4_5e1og"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a1j51"]
 size = Vector2(14, 14)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_a1j51"]
+radius = 3.0
+
 [node name="TestNpc" type="CharacterBody2D" node_paths=PackedStringArray("dialog_box")]
 collision_layer = 8
-script = ExtResource("1_upkiv")
+motion_mode = 1
+script = ExtResource("1_a1j51")
 dialog_box = NodePath("DialogBox")
 metadata/_custom_type_script = "uid://neh27htwr32y"
 
 [node name="DialogBox" parent="." instance=ExtResource("2_a1j51")]
-dialog_tree = "res://npc_dialog/test.json"
+dialog_path = "res://npc_dialog/test.json"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -4)
@@ -26,3 +31,15 @@ frame = 40
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_a1j51")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_a1j51")
+
+[node name="WanderComponent" parent="." instance=ExtResource("4_5e1og")]
+
+[connection signal="dialog_ended" from="DialogBox" to="." method="_on_dialog_box_dialog_ended"]

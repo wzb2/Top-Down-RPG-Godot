@@ -102,6 +102,7 @@ load_path = "res://.godot/imported/Shadows.png-7bef5b9f514b84ab56c1b0e548892ff1.
 
 [node name="Spiky" type="CharacterBody2D"]
 collision_layer = 4
+collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_ul80s")
 hp = 2.0

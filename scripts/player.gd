@@ -140,8 +140,8 @@ func movement(_delta) -> void:
 		var bounce_vector: Vector2 = get_last_slide_collision().get_normal()
 		var bounced_vel: Vector2 = unmodified_velocity.bounce(bounce_vector)
 		unmodified_velocity = bounced_vel
-		if velocity.length() > BUMP_VELOCITY_THRESHOLD:
-			unmodified_velocity *= BUMP_VELOCITY_MULTIPLIER
+		#if velocity.length() > BUMP_VELOCITY_THRESHOLD:
+		unmodified_velocity *= BUMP_VELOCITY_MULTIPLIER
 	
 	# stamina
 	var stamina_increase: float = 1 - unmodified_velocity.length() * STAMINA_REGEN_REDUCTION_MULTIPLIER
@@ -222,7 +222,7 @@ func _on_attack_area_2d_body_entered(body: Enemy) -> void:
 	attack_wall_raycast.target_position = to_local(body.position)
 	attack_wall_raycast.force_raycast_update()
 	
-	camera.camera_bump(Vector2(0.5, 0.5), 0.05, Vector2(0.1, 0.1))
+	camera.camera_bump(Vector2(1, 1), 0.05, Vector2(0.2, 0.2))
 	
 	var new_knockback: float = TIRED_KNOCKBACK if tired else KNOCKBACK
 	var new_damage: float = TIRED_DAMAGE if tired else DAMAGE
