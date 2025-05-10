@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=2 format=3 uid="uid://x0tb5b0j8ds3"]
+
+[ext_resource type="Script" uid="uid://cnll07sa6nrgi" path="res://inventory/inventory_item.gd" id="1_d6ida"]
+
+[resource]
+script = ExtResource("1_d6ida")
+name = "stick"
+texture_index = 0
+metadata/_custom_type_script = "uid://cnll07sa6nrgi"

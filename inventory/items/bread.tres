@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=2 format=3 uid="uid://bro32hfbo13bn"]
+
+[ext_resource type="Script" uid="uid://cnll07sa6nrgi" path="res://inventory/inventory_item.gd" id="1_8l3o4"]
+
+[resource]
+script = ExtResource("1_8l3o4")
+name = "bread"
+texture_index = 3
+metadata/_custom_type_script = "uid://cnll07sa6nrgi"

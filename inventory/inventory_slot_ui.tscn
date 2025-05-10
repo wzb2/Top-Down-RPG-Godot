@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://yqwsx0nlpn5t"]
+
+[ext_resource type="Script" uid="uid://cv1oxpfnhep1c" path="res://inventory/inventory_slot_ui.gd" id="1_at275"]
+[ext_resource type="Texture2D" uid="uid://bkux2d0taabma" path="res://images/Item_Spritesheet.png" id="2_rbf3p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5e80m"]
+bg_color = Color(0.201527, 0.201527, 0.201526, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[node name="InventorySlotUI" type="Panel"]
+custom_minimum_size = Vector2(20, 20)
+offset_right = 20.0
+offset_bottom = 20.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5e80m")
+script = ExtResource("1_at275")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2, 2)
+texture = ExtResource("2_rbf3p")
+centered = false
+hframes = 4
+vframes = 4
+
+[node name="Label" type="Label" parent="Sprite2D"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -9.0
+offset_right = 22.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+text = "1"
+horizontal_alignment = 2

@@ -6,12 +6,12 @@ class_name WanderComponent
 @export var min_delay: float = 2
 @export var max_delay: float = 5
 @export var speed: float = 10
-@export var player_detection_radius: float = 30
+@export var player_detection_radius: float = 25
 
 @onready var timer: Timer = $Timer
 @onready var player: Player = get_tree().current_scene.player
 
-var parent: CharacterBody2D
+@onready var parent: CharacterBody2D = get_parent()
 var home: Vector2
 
 var setpoint: Vector2 = Vector2.ZERO
@@ -22,7 +22,6 @@ func set_new_setpoint() -> void:
 	setpoint = Vector2.from_angle(randf() * 2 * PI) * randf() * wander_radius + home
 
 func _ready() -> void:
-	parent = get_parent()
 	home = parent.global_position
 	set_new_setpoint()
 	

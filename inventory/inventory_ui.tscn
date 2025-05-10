@@ -1,0 +1,100 @@
+[gd_scene load_steps=3 format=3 uid="uid://doii6jlsjvf3b"]
+
+[ext_resource type="Script" uid="uid://c5xjfh65ip4ix" path="res://inventory/inventory_ui.gd" id="1_hfbh7"]
+[ext_resource type="PackedScene" uid="uid://yqwsx0nlpn5t" path="res://inventory/inventory_slot_ui.tscn" id="2_2hut1"]
+
+[node name="InventoryUI" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_hfbh7")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.145098, 0.145098, 0.145098, 0.509804)
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.0
+offset_top = -73.5
+offset_right = 133.0
+offset_bottom = 73.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.137255, 0.137255, 0.137255, 0.913725)
+
+[node name="GridContainer" type="GridContainer" parent="Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -198.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 54.0
+grow_horizontal = 0
+columns = 8
+
+[node name="InventorySlot1" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot3" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot4" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot5" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot6" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot7" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot8" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot9" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot10" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot11" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot12" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot13" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot14" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot15" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlot16" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2

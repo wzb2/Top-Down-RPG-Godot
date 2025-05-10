@@ -1,28 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://cc130nc622hsx"]
+[gd_scene load_steps=4 format=3 uid="uid://cc130nc622hsx"]
 
 [ext_resource type="Script" uid="uid://dvnfpnwq3qi8f" path="res://scripts/dialog_box.gd" id="1_xvd2c"]
-
-[sub_resource type="Animation" id="Animation_tihiy"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect/TextLabel:visible_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
 
 [sub_resource type="Animation" id="Animation_xvd2c"]
 resource_name = "typewriter"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect/TextLabel:visible_ratio")
+tracks/0/path = NodePath("Control/ColorRect/TextLabel:visible_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -34,7 +19,6 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_df88m"]
 _data = {
-&"RESET": SubResource("Animation_tihiy"),
 &"typewriter": SubResource("Animation_xvd2c")
 }
 
@@ -42,14 +26,35 @@ _data = {
 visible = false
 script = ExtResource("1_xvd2c")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = 63.0
-offset_top = 106.0
-offset_right = 218.0
-offset_bottom = 155.0
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_df88m")
+}
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.5
+offset_top = 19.0
+offset_right = 77.5
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.266667, 0.266667, 0.266667, 0.878431)
 
-[node name="NameLabel" type="Label" parent="ColorRect"]
+[node name="NameLabel" type="Label" parent="Control/ColorRect"]
 layout_mode = 0
 offset_left = 5.0
 offset_right = 67.0
@@ -57,7 +62,7 @@ offset_bottom = 15.0
 theme_override_font_sizes/font_size = 10
 text = "Name"
 
-[node name="TextLabel" type="Label" parent="ColorRect"]
+[node name="TextLabel" type="Label" parent="Control/ColorRect"]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 15.0
@@ -66,8 +71,10 @@ offset_bottom = 38.0
 theme_override_colors/font_color = Color(0.912254, 0.929252, 0.652879, 1)
 theme_override_font_sizes/font_size = 7
 text = "Text..."
+visible_characters = 0
+visible_ratio = 0.0
 
-[node name="AnswerLabel" type="Label" parent="ColorRect"]
+[node name="AnswerLabel" type="Label" parent="Control/ColorRect"]
 layout_mode = 0
 offset_left = 45.0
 offset_top = 35.0
@@ -76,8 +83,3 @@ offset_bottom = 47.0
 theme_override_font_sizes/font_size = 8
 text = "Answer"
 horizontal_alignment = 1
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_df88m")
-}

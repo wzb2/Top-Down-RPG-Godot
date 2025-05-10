@@ -1,0 +1,23 @@
+extends InteractableObject
+
+class_name ItemPickup
+
+@export var item: InventoryItem
+@export_range(1, 99) var amount: int = 1
+
+@onready var main_sprite: Sprite2D = $MainSprite
+@onready var secondary_sprite: Sprite2D = $MultipleItemSprite
+
+var spawner: EntitySpawner
+
+func _ready() -> void:
+	interact.connect(pickup)
+	main_sprite.frame = item.texture_index
+	secondary_sprite.frame = item.texture_index
+	if amount < 2:
+		secondary_sprite.hide()
+
+func pickup() -> void:
+	var player: Player = get_tree().current_scene.player
+	player.inventory.insert(item, amount)
+	queue_free()

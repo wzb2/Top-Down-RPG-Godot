@@ -35,6 +35,8 @@ const BOUNCE_VELOCITY_THRESHOLD: float = 50
 
 const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 
+@export var inventory: Inventory
+
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var attack: Node2D = $Attack
 @onready var attack_animation_player: AnimationPlayer = $Attack/SliceAnimationPlayer
@@ -42,7 +44,8 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 @onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var slice_sprite: Sprite2D = $Attack/Slice
 @onready var attack_wall_raycast: RayCast2D = $AttackRayCast2D
-@onready var NPC_raycast: RayCast2D = $NPCRayCast2D
+@onready var interact_raycast: RayCast2D = $InteractRayCast2D
+@onready var interact_wall_check_raycast: RayCast2D = $InteractWallCheckRaycast2D
 
 @onready var tilemap_floor: TileMapLayer = get_tree().current_scene.tilemap_floor
 
@@ -51,6 +54,8 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 var movement_vector: Vector2 = Vector2.ZERO
 var direction: Vector2 = Vector2.DOWN
 var unmodified_velocity: Vector2 = Vector2.ZERO
+
+var is_talking: bool = false
 
 var collide: bool = false
 
@@ -118,10 +123,14 @@ func _input(_event: InputEvent) -> void:
 			unmodified_velocity += direction * DASH_SPEED_MULTIPLIER
 		attack_animation_player.play("Slice")
 	if Input.is_action_just_pressed("interact"):
-		NPC_raycast.target_position = direction * INTERACT_DISTANCE
-		NPC_raycast.force_raycast_update()
-		if NPC_raycast.is_colliding():
-			var obj: InteractableObject = NPC_raycast.get_collider()
+		interact_raycast.target_position = direction * INTERACT_DISTANCE
+		interact_wall_check_raycast.target_position = direction * INTERACT_DISTANCE
+		interact_raycast.force_raycast_update()
+		interact_wall_check_raycast.force_raycast_update()
+		var interact_raycast_distance: float = (interact_raycast.get_collision_point() - interact_raycast.global_position).length()
+		var wall_raycast_distance: float = (interact_wall_check_raycast.get_collision_point() - interact_wall_check_raycast.global_position).length()
+		if (interact_raycast.is_colliding() and not interact_wall_check_raycast.is_colliding()) or (interact_raycast.is_colliding() and interact_wall_check_raycast.is_colliding() and (interact_raycast_distance < wall_raycast_distance)):
+			var obj: InteractableObject = interact_raycast.get_collider()
 			obj.interact.emit()
 
 func update_inputs() -> void:

@@ -11,9 +11,9 @@ signal dialog_ended(tree: int, branch: int)
 
 @onready var player: Player = get_tree().current_scene.player
 
-@onready var name_label: Label = $ColorRect/NameLabel
-@onready var text_label: Label = $ColorRect/TextLabel
-@onready var answer_label: Label = $ColorRect/AnswerLabel
+@onready var name_label: Label = $Control/ColorRect/NameLabel
+@onready var text_label: Label = $Control/ColorRect/TextLabel
+@onready var answer_label: Label = $Control/ColorRect/AnswerLabel
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var dialog_data: Array = load_dialog()
@@ -57,6 +57,7 @@ func update_labels() -> void:
 func start_dialog() -> void:
 	show()
 	player.set_process_input(false)
+	player.is_talking = true
 	current_dialog_branch_index = 0
 	current_dialog_index = 0
 	update_labels()
@@ -64,6 +65,7 @@ func start_dialog() -> void:
 func end_dialog() -> void:
 	hide()
 	player.set_process_input(true)
+	player.is_talking = false
 	dialog_ended.emit(current_dialog_tree_index, current_dialog_branch_index)
 
 func change_dialog(option_pressed_index: int) -> void:

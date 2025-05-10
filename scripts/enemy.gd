@@ -9,7 +9,7 @@ signal damaged
 @onready var player: Player = get_tree().current_scene.player
 @onready var tilemap_floor: TileMapLayer = get_tree().current_scene.tilemap_floor
 var invincible: bool = false
-var spawner: EnemySpawner = null
+var spawner: EntitySpawner = null
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
