@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_d6ida")
-name = "stick"
+name = "Stick"
 texture_index = 0
 metadata/_custom_type_script = "uid://cnll07sa6nrgi"

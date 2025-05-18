@@ -23,7 +23,7 @@ const SPRINT_STAMINA_DECREASE: float = 0.2
 const MAX_HP: float = 100
 
 const DAMAGE: float = 1
-const TIRED_DAMAGE: float = 0.2
+const TIRED_DAMAGE_MULTIPLIER: float = 0.2
 const KNOCKBACK: float = 200
 const TIRED_KNOCKBACK: float = 50
 
@@ -54,6 +54,9 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 var movement_vector: Vector2 = Vector2.ZERO
 var direction: Vector2 = Vector2.DOWN
 var unmodified_velocity: Vector2 = Vector2.ZERO
+
+#var damage_bonus: float = 0
+var potion_damage_multiplier: float = 1
 
 var is_talking: bool = false
 
@@ -199,7 +202,7 @@ func jump_and_floor_damage_update():
 	else:
 		var dmg: float = Globals.get_tile_damage_rate(position, tilemap_floor)
 		if dmg > 0:
-			damage(dmg)
+			damage_player(dmg)
 
 	player_sprite.position.y = current_jump_height + SPRITE_OFFSET
 	attack.position.y = current_jump_height + SPRITE_OFFSET
@@ -222,7 +225,7 @@ func jump():
 		on_ground = false
 
 
-func damage(amount: float):
+func damage_player(amount: float):
 	hp -= amount
 	camera.camera_bump(Vector2(0.15, 0.15) * amount, 0.05, Vector2(0.05, 0.05))
 
@@ -234,7 +237,7 @@ func _on_attack_area_2d_body_entered(body: Enemy) -> void:
 	camera.camera_bump(Vector2(1, 1), 0.05, Vector2(0.2, 0.2))
 	
 	var new_knockback: float = TIRED_KNOCKBACK if tired else KNOCKBACK
-	var new_damage: float = TIRED_DAMAGE if tired else DAMAGE
+	var new_damage: float = (TIRED_DAMAGE_MULTIPLIER * DAMAGE if tired else DAMAGE) * potion_damage_multiplier
 	if not body.invincible and not attack_wall_raycast.is_colliding():
 		body.velocity += direction * new_knockback
 		body.velocity += velocity.rotated(deg_to_rad(randf() * -60))

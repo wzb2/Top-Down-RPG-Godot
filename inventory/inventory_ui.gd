@@ -1,13 +1,16 @@
 extends CanvasLayer
 
-class_name Inventory_UI
+class_name InventoryUI
 
 @onready var player: Player = get_parent()
 @onready var slots: Array[Node] = $Control/ColorRect/GridContainer.get_children()
 @onready var player_inventory: Inventory = preload("res://inventory/player_inventory.tres")
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("inventory"):
+	if Input.is_key_pressed(KEY_ESCAPE):
+		if visible:
+			close()
+	elif Input.is_action_just_pressed("inventory"):
 		if visible:
 			close()
 		else:
@@ -26,8 +29,8 @@ func update_slots() -> void:
 func open() -> void:
 	if not player.is_talking:
 		show()
-		player.set_process_input(false)
+		get_tree().paused = true
 	
 func close() -> void:
 	hide()
-	player.set_process_input(true)
+	get_tree().paused = false

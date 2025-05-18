@@ -153,7 +153,7 @@ func movement() -> void:
 				movement_vector = vector_to_player.normalized() * LUNGE_SPEED_MULTIPLIER
 				if touching_player and hp > 0 and invincibility_timer.is_stopped() and abs(player.current_jump_height) < MAX_PLAYER_JUMP_HEIGHT_TO_HIT:
 					attack_cooldown_timer.start()
-					player.damage(DAMAGE)
+					player.damage_player(DAMAGE)
 					player.unmodified_velocity += velocity * KNOCKBACK
 			else:
 				movement_vector = -vector_to_player.normalized() * BACK_SPEED_MULTIPLIER

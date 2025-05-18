@@ -3,19 +3,28 @@
 [ext_resource type="Script" uid="uid://cv1oxpfnhep1c" path="res://inventory/inventory_slot_ui.gd" id="1_at275"]
 [ext_resource type="Texture2D" uid="uid://bkux2d0taabma" path="res://images/Item_Spritesheet.png" id="2_rbf3p"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5e80m"]
-bg_color = Color(0.201527, 0.201527, 0.201526, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_at275"]
+bg_color = Color(0.172833, 0.172833, 0.172833, 1)
 corner_radius_top_left = 1
 corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
 
-[node name="InventorySlotUI" type="Panel"]
+[node name="InventorySlotUI" type="MenuButton"]
+process_mode = 3
 custom_minimum_size = Vector2(20, 20)
 offset_right = 20.0
 offset_bottom = 20.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5e80m")
+mouse_filter = 1
+toggle_mode = false
 script = ExtResource("1_at275")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_at275")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(2, 2)
@@ -39,3 +48,5 @@ grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 text = "1"
 horizontal_alignment = 2
+
+[connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]

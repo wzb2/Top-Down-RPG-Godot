@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dq7y527xh24g7" path="res://images/unfinished_tilemap.png" id="2_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://dhessxhydpi2p" path="res://scenes/camera.tscn" id="3_mx8sn"]
 [ext_resource type="PackedScene" uid="uid://ddd6yr1cpsx81" path="res://scenes/time_and_distance_entity_spawner.tscn" id="4_ppgk2"]
-[ext_resource type="PackedScene" uid="uid://ca7wooip2yyax" path="res://scenes/spiky.tscn" id="5_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://ca7wooip2yyax" path="res://enemies/spiky.tscn" id="5_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://62ic8d0cptlr" path="res://scenes/time_and_distance_item_spawner.tscn" id="6_64w2a"]
 [ext_resource type="PackedScene" uid="uid://bh7mo4md4gu8n" path="res://scenes/test_npc.tscn" id="6_klq6b"]
 [ext_resource type="PackedScene" uid="uid://66mgenoncjlh" path="res://scenes/item_pickup.tscn" id="7_b121j"]
@@ -801,6 +801,7 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_ppgk2")
 
 [node name="Level" type="Node2D" node_paths=PackedStringArray("player", "camera", "tilemap_floor", "tilemap_trees")]
+process_mode = 1
 script = ExtResource("1_w5sr2")
 player = NodePath("TileMap/Player")
 camera = NodePath("Camera")

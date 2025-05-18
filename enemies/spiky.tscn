@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3 uid="uid://ca7wooip2yyax"]
 
 [ext_resource type="Texture2D" uid="uid://rcoo8j7yja5m" path="res://images/Spiky_Spritesheet.png" id="1_ujxy8"]
-[ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://scripts/spiky.gd" id="1_ul80s"]
+[ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://enemies/scripts/spiky.gd" id="1_ul80s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ul80s"]
 radius = 2.5

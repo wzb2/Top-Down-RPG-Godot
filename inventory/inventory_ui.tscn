@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://yqwsx0nlpn5t" path="res://inventory/inventory_slot_ui.tscn" id="2_2hut1"]
 
 [node name="InventoryUI" type="CanvasLayer"]
+process_mode = 3
 visible = false
 script = ExtResource("1_hfbh7")
 
@@ -14,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="Background" type="ColorRect" parent="Control"]
 layout_mode = 1
@@ -37,6 +39,7 @@ offset_right = 133.0
 offset_bottom = 73.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 color = Color(0.137255, 0.137255, 0.137255, 0.913725)
 
 [node name="GridContainer" type="GridContainer" parent="Control/ColorRect"]
