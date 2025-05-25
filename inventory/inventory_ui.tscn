@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://yqwsx0nlpn5t" path="res://inventory/inventory_slot_ui.tscn" id="2_2hut1"]
 
 [node name="InventoryUI" type="CanvasLayer"]
-process_mode = 3
+layer = 2
 visible = false
 script = ExtResource("1_hfbh7")
 

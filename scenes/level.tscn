@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://bui6rnw3nnqtu"]
+[gd_scene load_steps=21 format=4 uid="uid://bui6rnw3nnqtu"]
 
 [ext_resource type="PackedScene" uid="uid://bldri7vfa8mmf" path="res://scenes/player.tscn" id="1_8p462"]
 [ext_resource type="Script" uid="uid://wq17ptosl0w8" path="res://scripts/level.gd" id="1_w5sr2"]
@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://dy5ab36s16bpg" path="res://inventory/items/potion.tres" id="9_64w2a"]
 [ext_resource type="Resource" uid="uid://bro32hfbo13bn" path="res://inventory/items/bread.tres" id="10_fpun6"]
 [ext_resource type="Resource" uid="uid://s1qdaiwcq355" path="res://inventory/items/apple.tres" id="11_wc255"]
+[ext_resource type="PackedScene" uid="uid://br6xpa85kjgj6" path="res://scenes/game_menu.tscn" id="14_fpun6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r41h"]
 texture = ExtResource("2_ppgk2")
@@ -870,3 +871,5 @@ position = Vector2(-25, 48)
 item = ExtResource("11_wc255")
 
 [node name="Camera" parent="." instance=ExtResource("3_mx8sn")]
+
+[node name="GameMenu" parent="." instance=ExtResource("14_fpun6")]
