@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryAction" load_steps=2 format=3 uid="uid://lcq08si68sdj"]
+
+[ext_resource type="Script" uid="uid://bbqms2q7gag2x" path="res://inventory/inventory_action.gd" id="1_vcmio"]
+
+[resource]
+script = ExtResource("1_vcmio")
+name = "Unequip"
+function_name = "unequip"
+additional_args = []
+metadata/_custom_type_script = "uid://bbqms2q7gag2x"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=4 format=3 uid="uid://dqreodu4c67ji"]
+
+[ext_resource type="Script" uid="uid://bbqms2q7gag2x" path="res://inventory/inventory_action.gd" id="1_twnba"]
+[ext_resource type="Resource" uid="uid://bc6ccobemfwr3" path="res://inventory/equipAction.tres" id="2_rqlpq"]
+[ext_resource type="Script" uid="uid://djrlnt3jgs12t" path="res://inventory/equipment_item.gd" id="3_v0o17"]
+
+[resource]
+script = ExtResource("3_v0o17")
+type = 0
+name = "Ring"
+texture_index = 6
+actions = Array[ExtResource("1_twnba")]([ExtResource("2_rqlpq")])
+metadata/_custom_type_script = "uid://djrlnt3jgs12t"

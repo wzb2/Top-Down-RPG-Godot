@@ -3,7 +3,7 @@
 ### Player
  - [ ] HP (bleeding?)
  - [ ] More animations (Face, holding item, attack)
- - [ ] Inventory system
+ - [ ] Inventory system (make expand)
  - [ ] HP regen
  - [ ] Fix bounce?
  - [x] Actual attack

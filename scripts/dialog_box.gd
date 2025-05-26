@@ -82,9 +82,9 @@ func change_dialog(option_pressed_index: int) -> void:
 	else:
 		current_dialog_index += 1
 		if current_dialog_index >= len(get_current_dialog_branch()):
+			end_dialog()
 			if new_tree:
 				current_dialog_tree_index = new_tree
-			end_dialog()
 			return
 	
 	update_labels()

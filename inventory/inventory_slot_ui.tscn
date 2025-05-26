@@ -1,14 +1,14 @@
 [gd_scene load_steps=4 format=3 uid="uid://yqwsx0nlpn5t"]
 
 [ext_resource type="Script" uid="uid://cv1oxpfnhep1c" path="res://inventory/inventory_slot_ui.gd" id="1_at275"]
-[ext_resource type="Texture2D" uid="uid://bkux2d0taabma" path="res://images/Item_Spritesheet.png" id="2_rbf3p"]
+[ext_resource type="Texture2D" uid="uid://byereu84fnk0s" path="res://images/Item_Spritesheet.png" id="2_rbf3p"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_at275"]
-bg_color = Color(0.172833, 0.172833, 0.172833, 1)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbf3p"]
+bg_color = Color(0.192157, 0.192157, 0.192157, 0.992157)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="InventorySlotUI" type="MenuButton"]
 process_mode = 3
@@ -16,15 +16,10 @@ custom_minimum_size = Vector2(20, 20)
 offset_right = 20.0
 offset_bottom = 20.0
 mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_rbf3p")
 toggle_mode = false
+flat = false
 script = ExtResource("1_at275")
-
-[node name="Panel" type="Panel" parent="."]
-layout_mode = 0
-offset_right = 20.0
-offset_bottom = 20.0
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_at275")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(2, 2)

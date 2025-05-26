@@ -36,6 +36,8 @@ const BOUNCE_VELOCITY_THRESHOLD: float = 50
 const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 
 @export var inventory: Inventory
+@export var equipment_inventory: Inventory
+@export var equipped_accesories_inventory: Inventory
 
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var attack: Node2D = $Attack
@@ -229,6 +231,11 @@ func damage_player(amount: float):
 	hp -= amount
 	camera.camera_bump(Vector2(0.15, 0.15) * amount, 0.05, Vector2(0.05, 0.05))
 
+func pickup_item(item: InventoryItem, amount: int) -> void:
+	if item is EquipmentItem:
+		equipment_inventory.insert(item, amount)
+	else:
+		inventory.insert(item, amount)
 
 func _on_attack_area_2d_body_entered(body: Enemy) -> void:
 	attack_wall_raycast.target_position = to_local(body.position)

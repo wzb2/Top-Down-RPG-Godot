@@ -19,5 +19,5 @@ func _ready() -> void:
 
 func pickup() -> void:
 	var player: Player = get_tree().current_scene.player
-	player.inventory.insert(item, amount)
+	player.pickup_item(item, amount)
 	queue_free()

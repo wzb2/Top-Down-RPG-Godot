@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=4 format=3 uid="uid://4hyt52ooaj0l"]
+
+[ext_resource type="Script" uid="uid://bbqms2q7gag2x" path="res://inventory/inventory_action.gd" id="1_wiq3g"]
+[ext_resource type="Resource" uid="uid://bc6ccobemfwr3" path="res://inventory/equipAction.tres" id="2_aewv1"]
+[ext_resource type="Script" uid="uid://djrlnt3jgs12t" path="res://inventory/equipment_item.gd" id="3_jgjou"]
+
+[resource]
+script = ExtResource("3_jgjou")
+type = 0
+name = "Necklace"
+texture_index = 4
+actions = Array[ExtResource("1_wiq3g")]([ExtResource("2_aewv1")])
+metadata/_custom_type_script = "uid://djrlnt3jgs12t"

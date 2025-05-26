@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=4 format=3 uid="uid://c1iay8in1hmef"]
+
+[ext_resource type="Script" uid="uid://bbqms2q7gag2x" path="res://inventory/inventory_action.gd" id="1_76try"]
+[ext_resource type="Resource" uid="uid://bc6ccobemfwr3" path="res://inventory/equipAction.tres" id="2_g88kv"]
+[ext_resource type="Script" uid="uid://djrlnt3jgs12t" path="res://inventory/equipment_item.gd" id="2_powjr"]
+
+[resource]
+script = ExtResource("2_powjr")
+type = 1
+name = "Magic Gem"
+texture_index = 7
+actions = Array[ExtResource("1_76try")]([ExtResource("2_g88kv")])
+metadata/_custom_type_script = "uid://djrlnt3jgs12t"

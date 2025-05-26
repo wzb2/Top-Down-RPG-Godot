@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://66mgenoncjlh"]
 
 [ext_resource type="Script" uid="uid://8w37mxlhmqoy" path="res://scripts/item_pickup.gd" id="1_lgqak"]
-[ext_resource type="Texture2D" uid="uid://bkux2d0taabma" path="res://images/Item_Spritesheet.png" id="2_yiukj"]
+[ext_resource type="Texture2D" uid="uid://byereu84fnk0s" path="res://images/Item_Spritesheet.png" id="2_yiukj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yiukj"]
 radius = 8.0

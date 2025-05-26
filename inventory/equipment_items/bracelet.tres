@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=4 format=3 uid="uid://ctp2uqmin8nki"]
+
+[ext_resource type="Script" uid="uid://bbqms2q7gag2x" path="res://inventory/inventory_action.gd" id="1_bra1m"]
+[ext_resource type="Resource" uid="uid://bc6ccobemfwr3" path="res://inventory/equipAction.tres" id="2_kurln"]
+[ext_resource type="Script" uid="uid://djrlnt3jgs12t" path="res://inventory/equipment_item.gd" id="3_ojlgk"]
+
+[resource]
+script = ExtResource("3_ojlgk")
+type = 0
+name = "Bracelet"
+texture_index = 5
+actions = Array[ExtResource("1_bra1m")]([ExtResource("2_kurln")])
+metadata/_custom_type_script = "uid://djrlnt3jgs12t"

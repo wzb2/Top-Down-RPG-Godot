@@ -1,30 +1,31 @@
 [gd_scene load_steps=5 format=3 uid="uid://br6xpa85kjgj6"]
 
-[ext_resource type="Script" uid="uid://bosdtqrry2lmq" path="res://scenes/game_menu.gd" id="1_qdaa4"]
+[ext_resource type="Script" uid="uid://bosdtqrry2lmq" path="res://scripts/game_menu.gd" id="1_qdaa4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdaa4"]
 bg_color = Color(0.205117, 0.205117, 0.205117, 0.784314)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrsc2"]
 bg_color = Color(0.203922, 0.203922, 0.203922, 0.784314)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ysvk1"]
 bg_color = Color(0.254902, 0.254902, 0.254902, 0.784314)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="GameMenu" type="CanvasLayer"]
 layer = 2
+visible = false
 script = ExtResource("1_qdaa4")
 
 [node name="Control" type="Control" parent="."]
@@ -43,7 +44,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.145098, 0.145098, 0.145098, 0.509804)
+color = Color(0.0980392, 0.0980392, 0.0980392, 0.509804)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control"]
 layout_mode = 1

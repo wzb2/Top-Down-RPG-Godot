@@ -1,7 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://doii6jlsjvf3b"]
+[gd_scene load_steps=4 format=3 uid="uid://doii6jlsjvf3b"]
 
 [ext_resource type="Script" uid="uid://c5xjfh65ip4ix" path="res://inventory/inventory_ui.gd" id="1_hfbh7"]
 [ext_resource type="PackedScene" uid="uid://yqwsx0nlpn5t" path="res://inventory/inventory_slot_ui.tscn" id="2_2hut1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hut1"]
+bg_color = Color(0.136826, 0.136826, 0.136826, 0.960784)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="InventoryUI" type="CanvasLayer"]
 layer = 2
@@ -24,9 +31,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.145098, 0.145098, 0.145098, 0.509804)
+color = Color(0.0962047, 0.0962048, 0.0962047, 0.509804)
 
-[node name="ColorRect" type="ColorRect" parent="Control"]
+[node name="ColorRect" type="Panel" parent="Control"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -40,7 +47,7 @@ offset_bottom = 73.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
-color = Color(0.137255, 0.137255, 0.137255, 0.913725)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2hut1")
 
 [node name="GridContainer" type="GridContainer" parent="Control/ColorRect"]
 layout_mode = 1
@@ -100,4 +107,77 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="InventorySlot16" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="EquipmentGridContainer" type="GridContainer" parent="Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -198.0
+offset_top = 64.0
+offset_right = -10.0
+offset_bottom = 108.0
+grow_horizontal = 0
+columns = 8
+
+[node name="InventorySlotUI" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI2" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI3" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI4" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI5" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI6" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI7" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI8" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI9" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI10" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI11" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI12" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI13" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI14" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI15" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI16" parent="Control/ColorRect/EquipmentGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="CurrentEquippedGridContainer" type="GridContainer" parent="Control/ColorRect"]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 64.0
+offset_right = 70.0
+offset_bottom = 108.0
+
+[node name="InventorySlotUI" parent="Control/ColorRect/CurrentEquippedGridContainer" instance=ExtResource("2_2hut1")]
+layout_mode = 2
+
+[node name="InventorySlotUI2" parent="Control/ColorRect/CurrentEquippedGridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2

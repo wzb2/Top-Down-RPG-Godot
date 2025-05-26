@@ -2,13 +2,13 @@ extends Resource
 
 class_name Inventory
 
-signal update
+signal update()
 
 @export var slots: Array[InventorySlot]
 
 func insert(item: InventoryItem, amount: int) -> void:
 	var item_slots: Array[InventorySlot] = slots.filter(func(slot): return slot.item == item) # slots that already have the item
-	if item_slots.is_empty():
+	if item_slots.is_empty() or item is EquipmentItem:
 		var empty_slots: Array[InventorySlot] = slots.filter(func(slot): return slot.item == null)
 		empty_slots[0].item = item
 		empty_slots[0].amount = amount

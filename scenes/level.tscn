@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://bui6rnw3nnqtu"]
+[gd_scene load_steps=24 format=4 uid="uid://bui6rnw3nnqtu"]
 
 [ext_resource type="PackedScene" uid="uid://bldri7vfa8mmf" path="res://scenes/player.tscn" id="1_8p462"]
 [ext_resource type="Script" uid="uid://wq17ptosl0w8" path="res://scripts/level.gd" id="1_w5sr2"]
@@ -13,7 +13,10 @@
 [ext_resource type="Resource" uid="uid://dy5ab36s16bpg" path="res://inventory/items/potion.tres" id="9_64w2a"]
 [ext_resource type="Resource" uid="uid://bro32hfbo13bn" path="res://inventory/items/bread.tres" id="10_fpun6"]
 [ext_resource type="Resource" uid="uid://s1qdaiwcq355" path="res://inventory/items/apple.tres" id="11_wc255"]
+[ext_resource type="Resource" uid="uid://c1iay8in1hmef" path="res://inventory/equipment_items/magic_gem.tres" id="13_wc255"]
+[ext_resource type="Resource" uid="uid://4hyt52ooaj0l" path="res://inventory/equipment_items/necklace.tres" id="14_82cfe"]
 [ext_resource type="PackedScene" uid="uid://br6xpa85kjgj6" path="res://scenes/game_menu.tscn" id="14_fpun6"]
+[ext_resource type="Resource" uid="uid://dqreodu4c67ji" path="res://inventory/equipment_items/ring.tres" id="15_gunhw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r41h"]
 texture = ExtResource("2_ppgk2")
@@ -848,6 +851,7 @@ max_number_of_entities = 4
 position = Vector2(43, 4)
 
 [node name="ItemPickup" parent="TileMap" instance=ExtResource("7_b121j")]
+position = Vector2(-2, -18)
 item = ExtResource("8_8iemx")
 
 [node name="ItemPickup2" parent="TileMap" instance=ExtResource("7_b121j")]
@@ -869,6 +873,18 @@ item = ExtResource("8_8iemx")
 [node name="ItemPickup6" parent="TileMap" instance=ExtResource("7_b121j")]
 position = Vector2(-25, 48)
 item = ExtResource("11_wc255")
+
+[node name="ItemPickup7" parent="TileMap" instance=ExtResource("7_b121j")]
+position = Vector2(489, 212)
+item = ExtResource("13_wc255")
+
+[node name="ItemPickup8" parent="TileMap" instance=ExtResource("7_b121j")]
+position = Vector2(110, -140)
+item = ExtResource("14_82cfe")
+
+[node name="ItemPickup9" parent="TileMap" instance=ExtResource("7_b121j")]
+position = Vector2(256, -153)
+item = ExtResource("15_gunhw")
 
 [node name="Camera" parent="." instance=ExtResource("3_mx8sn")]
 
