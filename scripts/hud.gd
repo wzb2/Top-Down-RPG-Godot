@@ -12,6 +12,7 @@ const HP_SMOOTHING_RATE: float = 7
 
 func _ready() -> void:
 	stamina_bar.max_value = player.MAX_STAMNA
+	hp_bar.max_value = player.MAX_HP
 
 func _process(_delta: float) -> void:
 	stamina_bar.value = player.stamina

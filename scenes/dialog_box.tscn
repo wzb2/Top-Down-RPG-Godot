@@ -71,7 +71,9 @@ offset_bottom = 38.0
 theme_override_colors/font_color = Color(0.912254, 0.929252, 0.652879, 1)
 theme_override_font_sizes/font_size = 7
 text = "Text..."
+autowrap_mode = 3
 visible_characters = 0
+visible_characters_behavior = 1
 visible_ratio = 0.0
 
 [node name="AnswerLabel" type="Label" parent="Control/ColorRect"]

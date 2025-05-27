@@ -13,6 +13,8 @@ metadata/_custom_type_script = "uid://bbqms2q7gag2x"
 [resource]
 script = ExtResource("1_cstgf")
 name = "Apple"
+description = "Yum yum!
+Eat to restore 5 hp. "
 texture_index = 1
 actions = Array[ExtResource("1_cd3v3")]([SubResource("Resource_cepck")])
 metadata/_custom_type_script = "uid://cnll07sa6nrgi"

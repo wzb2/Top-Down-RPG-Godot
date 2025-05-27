@@ -57,15 +57,17 @@ var movement_vector: Vector2 = Vector2.ZERO
 var direction: Vector2 = Vector2.DOWN
 var unmodified_velocity: Vector2 = Vector2.ZERO
 
-#var damage_bonus: float = 0
-var potion_damage_multiplier: float = 1
-
 var is_talking: bool = false
 
 var collide: bool = false
 
 var sprinting: bool = false
 var tired: bool = false
+
+var speed_multiplier: float = 1
+var damage_out_multiplier: float = 1
+var damage_out_modifier: float = 0
+var damage_in_multiplier: float = 1
 
 var speed: float:
 	get():
@@ -183,7 +185,7 @@ func movement(_delta) -> void:
 	point_quary_params.position = position
 	point_quary_params.collision_mask = Globals.ENEMY_COLLISION_LAYER
 	var is_on_slope: bool = not get_world_2d().direct_space_state.intersect_point(point_quary_params, 1).is_empty()
-	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * speed
+	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * speed * speed_multiplier
 	if collide:
 		velocity *= COLLIDE_VELOCITY_MULTIPLIER
 	
@@ -228,8 +230,9 @@ func jump():
 
 
 func damage_player(amount: float):
-	hp -= amount
-	camera.camera_bump(Vector2(0.15, 0.15) * amount, 0.05, Vector2(0.05, 0.05))
+	var new_amount: float = amount * damage_in_multiplier
+	hp -= new_amount
+	camera.camera_bump(Vector2(0.15, 0.15) * new_amount, 0.05, Vector2(0.05, 0.05))
 
 func pickup_item(item: InventoryItem, amount: int) -> void:
 	if item is EquipmentItem:
@@ -244,8 +247,9 @@ func _on_attack_area_2d_body_entered(body: Enemy) -> void:
 	camera.camera_bump(Vector2(1, 1), 0.05, Vector2(0.2, 0.2))
 	
 	var new_knockback: float = TIRED_KNOCKBACK if tired else KNOCKBACK
-	var new_damage: float = (TIRED_DAMAGE_MULTIPLIER * DAMAGE if tired else DAMAGE) * potion_damage_multiplier
+	var damage_with_modifier: float = DAMAGE + damage_out_modifier
+	var damage_with_multiplier: float = (TIRED_DAMAGE_MULTIPLIER * damage_with_modifier if tired else damage_with_modifier) * damage_out_multiplier
 	if not body.invincible and not attack_wall_raycast.is_colliding():
 		body.velocity += direction * new_knockback
 		body.velocity += velocity.rotated(deg_to_rad(randf() * -60))
-		body.damage(new_damage)
+		body.damage(damage_with_multiplier)

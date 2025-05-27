@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://doii6jlsjvf3b"]
+[gd_scene load_steps=5 format=3 uid="uid://doii6jlsjvf3b"]
 
 [ext_resource type="Script" uid="uid://c5xjfh65ip4ix" path="res://inventory/inventory_ui.gd" id="1_hfbh7"]
 [ext_resource type="PackedScene" uid="uid://yqwsx0nlpn5t" path="res://inventory/inventory_slot_ui.tscn" id="2_2hut1"]
+[ext_resource type="Texture2D" uid="uid://byereu84fnk0s" path="res://images/Item_Spritesheet.png" id="2_cedrj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hut1"]
 bg_color = Color(0.136826, 0.136826, 0.136826, 0.960784)
@@ -48,6 +49,83 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_2hut1")
+
+[node name="Label" type="Label" parent="Control/ColorRect"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 3.5
+offset_right = 108.0
+offset_bottom = 14.5
+theme_override_colors/font_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_font_sizes/font_size = 4
+text = "Items"
+
+[node name="Label2" type="Label" parent="Control/ColorRect"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 57.5
+offset_right = 108.0
+offset_bottom = 68.5
+theme_override_colors/font_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_font_sizes/font_size = 4
+text = "Equipment"
+
+[node name="Label3" type="Label" parent="Control/ColorRect"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 64.5
+offset_right = 29.0
+offset_bottom = 83.5
+theme_override_colors/font_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_font_sizes/font_size = 4
+text = "Equipped
+Accessories"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ColorRect"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -36.5
+offset_right = -68.0
+offset_bottom = -15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="displaySprite" type="Sprite2D" parent="Control/ColorRect/VBoxContainer"]
+position = Vector2(12, -16)
+scale = Vector2(2, 2)
+texture = ExtResource("2_cedrj")
+hframes = 4
+vframes = 4
+
+[node name="NameLabel" type="Label" parent="Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Name"
+
+[node name="TypeLabel" type="Label" parent="Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.871329, 0.884881, 0.609229, 1)
+theme_override_font_sizes/font_size = 3
+text = "Type"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/bold_italics_font_size = 3
+theme_override_font_sizes/italics_font_size = 3
+theme_override_font_sizes/mono_font_size = 3
+theme_override_font_sizes/normal_font_size = 3
+theme_override_font_sizes/bold_font_size = 3
+text = "Description
+"
+fit_content = true
+scroll_active = false
 
 [node name="GridContainer" type="GridContainer" parent="Control/ColorRect"]
 layout_mode = 1

@@ -4,6 +4,7 @@ class_name InventorySlotUI
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var amount_label: Label = $Sprite2D/Label
+@onready var ui: InventoryUI = get_parent().get_parent().get_parent().get_parent()
 
 var current_item: InventoryItem
 
@@ -47,3 +48,21 @@ func menu_item_clicked(index: int) -> void:
 func _on_about_to_popup() -> void:
 	if get_popup().item_count <= 0:
 		get_popup().call_deferred("hide")
+
+
+func _on_mouse_entered() -> void:
+	if current_item:
+		ui.displaySprite.frame = current_item.texture_index
+		ui.displayNameLabel.text = current_item.name
+		ui.displayDescriptionLabel.text = current_item.description
+		if current_item is EquipmentItem:
+			ui.displayTypeLabel.text = str(EquipmentItem.Types.keys()[current_item.type])
+		else:
+			ui.displayTypeLabel.text = "ITEM"
+		ui.displayBox.show()
+	else:
+		ui.displayBox.hide()
+
+
+func _on_mouse_exited() -> void:
+	ui.displayBox.hide()

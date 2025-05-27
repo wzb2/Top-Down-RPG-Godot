@@ -7,7 +7,15 @@
 [resource]
 script = ExtResource("3_ojlgk")
 type = 0
+speed_multiplier = 1.5
+damage_out_multiplier = 1.0
+damage_out_modifier = 0.0
+damage_in_multiplier = 1.9
+hp_increase = 0.0
 name = "Bracelet"
+description = "A shiny bracelet given to you by Bob. 
+ + 50% speed
+ - 90% resistance"
 texture_index = 5
 actions = Array[ExtResource("1_bra1m")]([ExtResource("2_kurln")])
 metadata/_custom_type_script = "uid://djrlnt3jgs12t"

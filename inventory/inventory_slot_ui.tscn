@@ -45,3 +45,5 @@ text = "1"
 horizontal_alignment = 2
 
 [connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

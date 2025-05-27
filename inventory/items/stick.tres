@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_d6ida")
 name = "Stick"
+description = "It's a stick. "
 texture_index = 0
 actions = Array[ExtResource("1_b46qi")]([])
 metadata/_custom_type_script = "uid://cnll07sa6nrgi"
