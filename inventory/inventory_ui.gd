@@ -44,17 +44,15 @@ func update_equipment_slots() -> void:
 
 func update_equipped_accessories_slots() -> void:
 	update_slots(player_equipped_accessories_inventory, equipped_accessories_slots)
-	player.speed_multiplier = 1
-	player.damage_out_multiplier = 1
-	player.damage_out_modifier = 0
-	player.damage_in_multiplier = 1
+	player.effects_dict = EquipmentItem.DEFAULT_EFFECTS.duplicate()
 	for slot in equipped_accessories_slots:
 		var item: EquipmentItem = slot.current_item
 		if item:
-			player.speed_multiplier *= item.speed_multiplier
-			player.damage_out_multiplier *= item.damage_out_multiplier
-			player.damage_out_modifier += item.damage_out_modifier
-			player.damage_in_multiplier *= item.damage_in_multiplier
+			for key in item.effects_dict.keys():
+				if key.contains("modifier"):
+					player.effects_dict[key] += item.effects_dict[key]
+				else: # it's a multiplier
+					player.effects_dict[key] *= item.effects_dict[key]
 
 func update_slots(inventory: Inventory, slots: Array[Node]) -> void:
 	for i in range(min(inventory.slots.size(), slots.size())):

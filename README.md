@@ -6,7 +6,7 @@
  - [ ] Inventory system (make expand)
  - [ ] HP regen
  - [ ] Fix bounce?
- - [x] Actual attack
+ - [ ] Better combat
 ### HUD
  - [ ] HUD
  - [ ] Death scene
@@ -20,7 +20,7 @@
  - [ ] Doors (Adventure of Thing)
  - [ ] Doors (Go to different scene)
 ### Enemies
- - [ ] Spawning (Random, placed, respawning)
+ - [ ] Spawning (Random, placed, respawning) TIMER THING TIMER THING TIMER THING TIMER THING TIMER THING TIMER THING TIMER THING TIMER THING TIMER THING
  - [ ] HP and dying
  - [ ] Tracking and pathfinding
  - [ ] AI

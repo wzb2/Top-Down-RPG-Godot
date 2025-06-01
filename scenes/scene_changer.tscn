@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cypr10uotbel"]
+
+[ext_resource type="Script" uid="uid://c2t8uwvilo4tr" path="res://scripts/scene_changer.gd" id="1_6xg6a"]
+
+[node name="SceneChanger" type="Area2D"]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_6xg6a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

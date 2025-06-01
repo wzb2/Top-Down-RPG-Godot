@@ -39,6 +39,8 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 @export var equipment_inventory: Inventory
 @export var equipped_accesories_inventory: Inventory
 
+@onready var hud: CanvasLayer = $HUD
+
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var attack: Node2D = $Attack
 @onready var attack_animation_player: AnimationPlayer = $Attack/SliceAnimationPlayer
@@ -64,10 +66,7 @@ var collide: bool = false
 var sprinting: bool = false
 var tired: bool = false
 
-var speed_multiplier: float = 1
-var damage_out_multiplier: float = 1
-var damage_out_modifier: float = 0
-var damage_in_multiplier: float = 1
+var effects_dict: Dictionary = EquipmentItem.DEFAULT_EFFECTS.duplicate()
 
 var speed: float:
 	get():
@@ -85,6 +84,8 @@ var stamina: float = MAX_STAMNA:
 		elif value < 0:
 			value = 0
 			tired = true
+		var stamina_increase: float = value - stamina
+		value = stamina + stamina_increase * (effects_dict["stamina_usage_multiplier"] if stamina_increase < 0 else effects_dict["stamina_regen_multiplier"])
 		stamina = value
 		
 var hp: float = MAX_HP:
@@ -147,6 +148,8 @@ func update_inputs() -> void:
 	else:
 		sprinting = false
 		movement_vector = Vector2.ZERO
+	if movement_vector:
+		direction = movement_vector.normalized()
 
 
 
@@ -185,7 +188,7 @@ func movement(_delta) -> void:
 	point_quary_params.position = position
 	point_quary_params.collision_mask = Globals.ENEMY_COLLISION_LAYER
 	var is_on_slope: bool = not get_world_2d().direct_space_state.intersect_point(point_quary_params, 1).is_empty()
-	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * speed * speed_multiplier
+	velocity = Globals.velocity_update_with_stairs(unmodified_velocity, Vector2.ZERO, FRICTION, position, tilemap_floor, is_on_slope, MAX_VELOCITY) * speed * effects_dict["speed_multiplier"]
 	if collide:
 		velocity *= COLLIDE_VELOCITY_MULTIPLIER
 	
@@ -213,9 +216,6 @@ func jump_and_floor_damage_update():
 
 
 func player_animation() -> void:
-	if movement_vector:
-		direction = movement_vector.normalized()
-	
 	animation_tree.set("parameters/TimeScale/scale", PLAYER_ANIMATION_SPEED * velocity.length() + 1)
 	animation_tree.set("parameters/PlayerAnimationStates/WalkBlendSpace/blend_position", direction)
 	animation_tree.set("parameters/PlayerAnimationStates/IdleBlendSpace/blend_position", direction)
@@ -230,7 +230,7 @@ func jump():
 
 
 func damage_player(amount: float):
-	var new_amount: float = amount * damage_in_multiplier
+	var new_amount: float = amount * effects_dict["damage_in_multiplier"]
 	hp -= new_amount
 	camera.camera_bump(Vector2(0.15, 0.15) * new_amount, 0.05, Vector2(0.05, 0.05))
 
@@ -247,8 +247,8 @@ func _on_attack_area_2d_body_entered(body: Enemy) -> void:
 	camera.camera_bump(Vector2(1, 1), 0.05, Vector2(0.2, 0.2))
 	
 	var new_knockback: float = TIRED_KNOCKBACK if tired else KNOCKBACK
-	var damage_with_modifier: float = DAMAGE + damage_out_modifier
-	var damage_with_multiplier: float = (TIRED_DAMAGE_MULTIPLIER * damage_with_modifier if tired else damage_with_modifier) * damage_out_multiplier
+	var damage_with_modifier: float = DAMAGE + effects_dict["damage_out_modifier"]
+	var damage_with_multiplier: float = (TIRED_DAMAGE_MULTIPLIER * damage_with_modifier if tired else damage_with_modifier) * effects_dict["damage_out_multiplier"]
 	if not body.invincible and not attack_wall_raycast.is_colliding():
 		body.velocity += direction * new_knockback
 		body.velocity += velocity.rotated(deg_to_rad(randf() * -60))

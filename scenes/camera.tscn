@@ -4,10 +4,7 @@
 
 [node name="Camera" type="Camera2D"]
 process_callback = 0
-position_smoothing_enabled = true
 position_smoothing_speed = 1.7
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
 drag_left_margin = 0.15
 drag_top_margin = 0.15
 drag_right_margin = 0.15

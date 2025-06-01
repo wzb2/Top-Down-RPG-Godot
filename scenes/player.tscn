@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://bldri7vfa8mmf"]
+[gd_scene load_steps=28 format=3 uid="uid://bldri7vfa8mmf"]
 
 [ext_resource type="Script" uid="uid://3pksvauxxi11" path="res://scripts/player.gd" id="1_7ffgw"]
 [ext_resource type="Resource" uid="uid://d2gei2l8ewwwq" path="res://inventory/player_inventory.tres" id="2_fjrip"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ddwy2e8g8tpv0" path="res://scenes/hud.tscn" id="5_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://dsmb1i1jmwwe0" path="res://images/Shadows.png" id="6_tuyoq"]
 [ext_resource type="PackedScene" uid="uid://doii6jlsjvf3b" path="res://inventory/inventory_ui.tscn" id="8_smehm"]
+[ext_resource type="PackedScene" uid="uid://br6xpa85kjgj6" path="res://scenes/game_menu.tscn" id="11_d2wvv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
 radius = 1.5
@@ -199,7 +200,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D"]
-collision_layer = 0
+collision_layer = 32
 collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_7ffgw")
@@ -218,7 +219,6 @@ position = Vector2(0, -6)
 texture = ExtResource("2_qhqgy")
 hframes = 4
 vframes = 4
-frame = 1
 
 [node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -285,5 +285,7 @@ hit_from_inside = true
 position = Vector2(0, -4)
 target_position = Vector2(0, 0)
 hit_from_inside = true
+
+[node name="GameMenu" parent="." instance=ExtResource("11_d2wvv")]
 
 [connection signal="body_entered" from="Attack/AttackArea2D" to="." method="_on_attack_area_2d_body_entered"]

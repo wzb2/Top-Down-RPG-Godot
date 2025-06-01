@@ -14,6 +14,12 @@ func _ready() -> void:
 	stamina_bar.max_value = player.MAX_STAMNA
 	hp_bar.max_value = player.MAX_HP
 
+func snap() -> void:
+	stamina_bar.value = player.stamina
+	true_hp = player.hp
+	display_hp = true_hp
+	hp_bar.value = true_hp
+
 func _process(_delta: float) -> void:
 	stamina_bar.value = player.stamina
 	true_hp = player.hp

@@ -7,13 +7,19 @@
 [resource]
 script = ExtResource("3_v0o17")
 type = 0
-speed_multiplier = 1.0
-damage_out_multiplier = 2.0
-damage_out_modifier = 0.0
-damage_in_multiplier = 1.0
+effects_dict = {
+"damage_in_multiplier": 1.0,
+"damage_out_modifier": 0.0,
+"damage_out_multiplier": 2.0,
+"speed_multiplier": 1.0,
+"stamina_regen_multiplier": 2.0,
+"stamina_usage_multiplier": 2.0
+}
 name = "Ring"
 description = "The one ring that does that one thing. 
- x 2 damage"
+ x 2 damage
+ x 2 stamina usage
+ x 2 stamina regen"
 texture_index = 6
 actions = Array[ExtResource("1_twnba")]([ExtResource("2_rqlpq")])
 metadata/_custom_type_script = "uid://djrlnt3jgs12t"

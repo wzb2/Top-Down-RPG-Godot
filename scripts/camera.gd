@@ -3,8 +3,8 @@ extends Camera2D
 class_name Camera
 
 const ZOOM_SPEED: float = 5
-const NORMAL_SMOOTHING_SPEED: float = 8
-const ZOOING_SMOOTHING_SPEED: float = 1.7
+const NORMAL_SMOOTHING_SPEED: float = 4
+const ZOOING_SMOOTHING_SPEED: float = 1.3
 const ZOOM_OFFSET_MULTIPLIER: Vector2 = Vector2(0.012, 0.015)
 
 const MAX_CAMERA_ZOOM_POSITION_OFFSET: float = 150
@@ -15,17 +15,14 @@ const BUMP_DURATION: float = 0.05
 var zoom_setpoint: Vector2 = Vector2(1, 1)
 var zooming: bool = false
 
+var target_pos: Vector2 = position
+
 @onready var player: Player = get_tree().current_scene.player
 @onready var bump_timer: Timer = $BumpTimer
 
 func _ready() -> void:
 	position = player.position
-	drag_horizontal_enabled = false
-	drag_vertical_enabled = false
-	await get_tree().process_frame
-	reset_smoothing()
-	drag_horizontal_enabled = true
-	drag_vertical_enabled = true
+	target_pos = player.position
 
 func _process(_delta: float) -> void:
 	zooming = Input.is_action_pressed("zoom")
@@ -36,18 +33,20 @@ func _process(_delta: float) -> void:
 	# zoom
 	zoom = Globals.update_proportional_controller_vector(zoom, zoom_setpoint, ZOOM_SPEED, _delta)
 
+func _physics_process(delta: float) -> void:
+	position = Globals.update_proportional_controller_vector(position, target_pos, position_smoothing_speed, delta)
 
 func update_pos() -> void:
-		# update camera position
+	# update camera target_pos
 	if zooming:
-		position = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
-		if position.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
-			position = position.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
-		position += player.position
+		target_pos = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
+		if target_pos.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
+			target_pos = target_pos.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
+		target_pos += player.position
 		zoom_setpoint = Vector2(0.6, 0.6)
 		position_smoothing_speed = ZOOING_SMOOTHING_SPEED
 	else:
-		position = player.position
+		target_pos = player.position
 		zoom_setpoint = Vector2(1, 1)
 		position_smoothing_speed = NORMAL_SMOOTHING_SPEED
 

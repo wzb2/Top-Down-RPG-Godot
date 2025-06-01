@@ -1,7 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://yqwsx0nlpn5t"]
+[gd_scene load_steps=5 format=3 uid="uid://yqwsx0nlpn5t"]
 
 [ext_resource type="Script" uid="uid://cv1oxpfnhep1c" path="res://inventory/inventory_slot_ui.gd" id="1_at275"]
 [ext_resource type="Texture2D" uid="uid://byereu84fnk0s" path="res://images/Item_Spritesheet.png" id="2_rbf3p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_at275"]
+bg_color = Color(0.259294, 0.259294, 0.259294, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbf3p"]
 bg_color = Color(0.192157, 0.192157, 0.192157, 0.992157)
@@ -16,6 +23,7 @@ custom_minimum_size = Vector2(20, 20)
 offset_right = 20.0
 offset_bottom = 20.0
 mouse_filter = 1
+theme_override_styles/hover = SubResource("StyleBoxFlat_at275")
 theme_override_styles/normal = SubResource("StyleBoxFlat_rbf3p")
 toggle_mode = false
 flat = false

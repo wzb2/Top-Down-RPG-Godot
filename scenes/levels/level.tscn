@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://bui6rnw3nnqtu"]
+[gd_scene load_steps=26 format=4 uid="uid://bui6rnw3nnqtu"]
 
 [ext_resource type="PackedScene" uid="uid://bldri7vfa8mmf" path="res://scenes/player.tscn" id="1_8p462"]
 [ext_resource type="Script" uid="uid://wq17ptosl0w8" path="res://scripts/level.gd" id="1_w5sr2"]
@@ -15,8 +15,8 @@
 [ext_resource type="Resource" uid="uid://s1qdaiwcq355" path="res://inventory/items/apple.tres" id="11_wc255"]
 [ext_resource type="Resource" uid="uid://c1iay8in1hmef" path="res://inventory/equipment_items/magic_gem.tres" id="13_wc255"]
 [ext_resource type="Resource" uid="uid://4hyt52ooaj0l" path="res://inventory/equipment_items/necklace.tres" id="14_82cfe"]
-[ext_resource type="PackedScene" uid="uid://br6xpa85kjgj6" path="res://scenes/game_menu.tscn" id="14_fpun6"]
 [ext_resource type="Resource" uid="uid://dqreodu4c67ji" path="res://inventory/equipment_items/ring.tres" id="15_gunhw"]
+[ext_resource type="PackedScene" uid="uid://cypr10uotbel" path="res://scenes/scene_changer.tscn" id="16_b8j7q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r41h"]
 texture = ExtResource("2_ppgk2")
@@ -804,6 +804,12 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_ppgk2")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhnmj"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyre1"]
+size = Vector2(16, 16)
+
 [node name="Level" type="Node2D" node_paths=PackedStringArray("player", "camera", "tilemap_floor", "tilemap_trees")]
 process_mode = 1
 script = ExtResource("1_w5sr2")
@@ -886,6 +892,17 @@ item = ExtResource("14_82cfe")
 position = Vector2(256, -153)
 item = ExtResource("15_gunhw")
 
-[node name="Camera" parent="." instance=ExtResource("3_mx8sn")]
+[node name="SceneChanger" parent="TileMap" instance=ExtResource("16_b8j7q")]
+next_scene_path = "res://scenes/levels/caves.tscn"
+relative_postioning = true
+new_player_pos = Vector2(0, 20)
 
-[node name="GameMenu" parent="." instance=ExtResource("14_fpun6")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMap/SceneChanger"]
+position = Vector2(88, -24)
+shape = SubResource("RectangleShape2D_qhnmj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TileMap/SceneChanger"]
+position = Vector2(136, -24)
+shape = SubResource("RectangleShape2D_jyre1")
+
+[node name="Camera" parent="." instance=ExtResource("3_mx8sn")]

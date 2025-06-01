@@ -11,6 +11,7 @@ class_name ItemPickup
 var spawner: EntitySpawner
 
 func _ready() -> void:
+	#item.resource_local_to_scene = true
 	interact.connect(pickup)
 	main_sprite.frame = item.texture_index
 	secondary_sprite.frame = item.texture_index
@@ -18,6 +19,7 @@ func _ready() -> void:
 		secondary_sprite.hide()
 
 func pickup() -> void:
-	var player: Player = get_tree().current_scene.player
-	player.pickup_item(item, amount)
-	queue_free()
+	if is_instance_valid(self):
+		var player: Player = get_tree().current_scene.player
+		player.pickup_item(item, amount)
+		queue_free()
