@@ -25,7 +25,6 @@ corner_radius_bottom_left = 2
 
 [node name="GameMenu" type="CanvasLayer"]
 layer = 2
-visible = false
 script = ExtResource("1_qdaa4")
 
 [node name="Control" type="Control" parent="."]
@@ -65,4 +64,22 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ysvk1")
 text = "Resume"
 
+[node name="SaveButton" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ysvk1")
+text = "Save"
+
+[node name="LoadButton" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ysvk1")
+text = "Load"
+
 [connection signal="pressed" from="Control/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]

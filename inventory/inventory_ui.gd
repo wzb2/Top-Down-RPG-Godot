@@ -12,9 +12,9 @@ class_name InventoryUI
 @onready var equipment_slots: Array[Node] = $Control/ColorRect/EquipmentGridContainer.get_children()
 @onready var equipped_accessories_slots: Array[Node] = $Control/ColorRect/CurrentEquippedGridContainer.get_children()
 
-@onready var player_inventory: Inventory = preload("res://inventory/player_inventory.tres")
-@onready var player_equipment_inventory: Inventory = preload("res://inventory/player_equipment_inventory.tres")
-@onready var player_equipped_accessories_inventory: Inventory = preload("res://inventory/player_equiped_accessories_inventory.tres")
+@onready var player_inventory: Inventory = get_parent().inventory
+@onready var player_equipment_inventory: Inventory = get_parent().equipment_inventory
+@onready var player_equipped_accessories_inventory: Inventory = get_parent().equipped_accessories_inventory
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
@@ -31,10 +31,12 @@ func _ready() -> void:
 	player_inventory.update.connect(update_normal_slots)
 	player_equipment_inventory.update.connect(update_equipment_slots)
 	player_equipped_accessories_inventory.update.connect(update_equipped_accessories_slots)
+	upadte_all_slots()
+
+func upadte_all_slots() -> void:
 	update_normal_slots()
 	update_equipment_slots()
 	update_equipped_accessories_slots()
-
 
 func update_normal_slots() -> void:
 	update_slots(player_inventory, normal_slots)

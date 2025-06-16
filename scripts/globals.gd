@@ -2,6 +2,10 @@ extends Node
 
 class_name  Globals
 
+const PLAYER_DOWN_FRAME: int = 1
+const PLAYER_UP_FRAME: int = 3
+const PLAYER_LEFT_FRAME: int = 5
+const PLAYER_RIGHT_FRAME: int = 7
 
 const ENEMY_COLLISION_LAYER: int = 2
 

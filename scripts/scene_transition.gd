@@ -2,11 +2,6 @@ extends CanvasLayer
 
 const TRANSITION_TIME: float = 1
 
-const PLAYER_DOWN_FRAME: int = 1
-const PLAYER_UP_FRAME: int = 3
-const PLAYER_LEFT_FRAME: int = 5
-const PLAYER_RIGHT_FRAME: int = 7
-
 @onready var colorRect: ColorRect = $ColorRect
 
 var scene_path: String
@@ -32,10 +27,9 @@ func fade_out() -> void:
 
 func fade_in() -> void:
 	get_tree().change_scene_to_file(scene_path)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().process_frame
+	while not get_tree().current_scene:
+		await get_tree().process_frame
+	
 	var player: Player = get_tree().current_scene.player
 	player.position = player_pos
 	player.hp = player_hp
@@ -47,17 +41,19 @@ func fade_in() -> void:
 	player.direction = player_direction
 	match player_direction:
 		Vector2.DOWN:
-			player.player_sprite.frame = PLAYER_DOWN_FRAME
+			player.player_sprite.frame = Globals.PLAYER_DOWN_FRAME
 		Vector2.UP:
-			player.player_sprite.frame = PLAYER_UP_FRAME
+			player.player_sprite.frame = Globals.PLAYER_UP_FRAME
 		Vector2.LEFT:
-			player.player_sprite.frame = PLAYER_LEFT_FRAME
+			player.player_sprite.frame = Globals.PLAYER_LEFT_FRAME
 		Vector2.RIGHT:
-			player.player_sprite.frame = PLAYER_RIGHT_FRAME
+			player.player_sprite.frame = Globals.PLAYER_RIGHT_FRAME
 	
 	get_tree().current_scene.camera.position = player_pos
 	get_tree().current_scene.camera.target_pos = player_pos
 	player.hud.snap()
+	
+	SaverLoader.load_level()
 	
 	get_tree().paused = true
 	

@@ -206,7 +206,7 @@ motion_mode = 1
 script = ExtResource("1_7ffgw")
 inventory = ExtResource("2_fjrip")
 equipment_inventory = ExtResource("3_ur7pv")
-equipped_accesories_inventory = ExtResource("4_y4r1p")
+equipped_accessories_inventory = ExtResource("4_y4r1p")
 metadata/_edit_group_ = true
 
 [node name="Hitbox" type="CollisionShape2D" parent="."]

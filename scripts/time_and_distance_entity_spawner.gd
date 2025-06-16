@@ -42,3 +42,29 @@ func _process(_delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	timer_timeout_counter += 1
+
+
+func on_save(data_list: Dictionary) -> void:
+	clear_invalid_entities_from_list()
+	var save_data: Dictionary = {
+		"timer_time": timer.time_left,
+		"num_of_entities": len(entities)
+	}
+	if get_parent().name == "World":
+		data_list[name] = save_data
+	else:
+		data_list[get_parent().name] = save_data
+	
+func on_load(data: Dictionary) -> void:
+	clear_invalid_entities_from_list()
+	for i in entities:
+		i.queue_free()
+	clear_invalid_entities_from_list()
+	if data["timer_time"] > 0:
+		timer.wait_time = data["timer_time"]
+		timer.start()
+	else:
+		timer.stop()
+	
+	for i in range(data["num_of_entities"]):
+		spawn_entity()

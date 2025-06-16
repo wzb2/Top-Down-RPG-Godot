@@ -18,6 +18,7 @@ signal dialog_ended(tree: int, branch: int)
 
 @onready var dialog_data: Array = load_dialog()
 
+## The persistent one. 
 var current_dialog_tree_index: int = 0
 var current_dialog_branch_index: int = 0
 var current_dialog_index: int = 0

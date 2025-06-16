@@ -37,7 +37,9 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 
 @export var inventory: Inventory
 @export var equipment_inventory: Inventory
-@export var equipped_accesories_inventory: Inventory
+@export var equipped_accessories_inventory: Inventory
+
+@onready var inventory_ui: InventoryUI = $InventoryUI
 
 @onready var hud: CanvasLayer = $HUD
 

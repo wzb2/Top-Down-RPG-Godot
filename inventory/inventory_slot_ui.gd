@@ -26,8 +26,18 @@ func update(slot: InventorySlot) -> void:
 		get_popup().add_item(slot.item.name)
 		get_popup().set_item_disabled(0, true)
 		get_popup().set_item_as_separator(0, true)
-		for i in slot.item.actions:
-			get_popup().add_item(i.name)
+		
+		for i in range(len(current_item.actions)):
+			var updated_action: InventoryAction = current_item.actions[i]
+			if updated_action.name == "Equip":
+				if slot is EquippedInventorySlot:
+					updated_action = preload("res://inventory/unequipAction.tres")
+					current_item.actions[i] = updated_action
+			elif updated_action.name == "Unequip":
+				if not slot is EquippedInventorySlot:
+					updated_action = preload("res://inventory/equipAction.tres")
+					current_item.actions[i] = updated_action
+			get_popup().add_item(updated_action.name)
 	else:
 		sprite.hide()
 		current_item = null

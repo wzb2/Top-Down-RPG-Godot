@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://ceqt3n3rkvxhh"]
+
+[ext_resource type="Script" uid="uid://b28fx62n3276b" path="res://scripts/enemy_die_particles.gd" id="1_dt4d4"]
+
+[sub_resource type="Curve" id="Curve_dt4d4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_gprhh"]
+offsets = PackedFloat32Array(0.780083, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_wotuf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.217969), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dt4d4"]
+offsets = PackedFloat32Array(0.589212, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="EnemyDieParticles" type="Node2D"]
+script = ExtResource("1_dt4d4")
+
+[node name="Splat" type="CPUParticles2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, 1.5)
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 28.75
+gravity = Vector2(0, 100)
+initial_velocity_min = 20.83
+initial_velocity_max = 34.45
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_dt4d4")
+color_ramp = SubResource("Gradient_gprhh")
+
+[node name="Poof" type="CPUParticles2D" parent="."]
+y_sort_enabled = true
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.2
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 30.0
+angular_velocity_min = -1000.0
+angular_velocity_max = 1000.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_wotuf")
+color_ramp = SubResource("Gradient_dt4d4")
+
+[connection signal="finished" from="Splat" to="." method="_on_splat_finished"]

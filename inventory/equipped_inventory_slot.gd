@@ -1,0 +1,3 @@
+extends InventorySlot
+
+class_name EquippedInventorySlot

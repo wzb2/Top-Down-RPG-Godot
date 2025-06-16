@@ -3,6 +3,7 @@ extends Enemy
 class_name Spiky
 
 const FRICTION: float = 0.8
+const DEAD_FRICTION: float = 0.86
 
 const NORMAL_SPEED: float = 6
 const SEARCH_SPEED: float = 3
@@ -89,13 +90,22 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	movement()
-	animation()
+	if hp > 0:
+		update_movement()
+		velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_floor), movement_vector * speed, FRICTION)
+		animation()
+	else:
+		velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_floor), Vector2.ZERO, DEAD_FRICTION)
+		if collide:
+			velocity *= 0.7
+			velocity = velocity.bounce(get_last_slide_collision().get_normal())
+	was_colliding = collide
+	collide = move_and_slide()
 	
 
 
 
-func movement() -> void:
+func update_movement() -> void:
 	vector_to_player = player.position - position
 	vector_to_last_seen_player_pos = last_seen_player_pos - position
 	
@@ -160,10 +170,6 @@ func movement() -> void:
 			if vector_to_player.length() > STOP_ATTACK_START_PURSUIT_DISTANCE or not can_see_player:
 				current_state = States.PURSUING
 	
-	
-	velocity = Globals.velocity_update(velocity * Globals.get_tile_speed_modifier(position, tilemap_floor), movement_vector * speed, FRICTION)
-	was_colliding = collide
-	collide = move_and_slide()
 
 
 func animation() -> void:
@@ -183,5 +189,6 @@ func _on_damaged() -> void:
 
 
 func _on_invincibility_timer_timeout() -> void:
-	invincible = false
-	sprite.modulate = Color(1, 1, 1)
+	if hp > 0:
+		invincible = false
+		sprite.modulate = Color(1, 1, 1)

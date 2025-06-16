@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://ca7wooip2yyax"]
+[gd_scene load_steps=16 format=3 uid="uid://ca7wooip2yyax"]
 
 [ext_resource type="Texture2D" uid="uid://rcoo8j7yja5m" path="res://images/Spiky_Spritesheet.png" id="1_ujxy8"]
 [ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://enemies/scripts/spiky.gd" id="1_ul80s"]
+[ext_resource type="PackedScene" uid="uid://ceqt3n3rkvxhh" path="res://scenes/enemy_die_particles.tscn" id="2_k4472"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ul80s"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_k4472"]
 radius = 2.5
 
 [sub_resource type="Animation" id="Animation_riajg"]
@@ -106,6 +107,7 @@ collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_ul80s")
 hp = 2.0
+death_particles = ExtResource("2_k4472")
 metadata/_custom_type_script = "uid://ncjv5cinpppi"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -116,7 +118,7 @@ frame = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2.5)
-shape = SubResource("CircleShape2D_ul80s")
+shape = SubResource("CircleShape2D_k4472")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

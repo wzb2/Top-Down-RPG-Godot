@@ -23,3 +23,14 @@ func pickup() -> void:
 		var player: Player = get_tree().current_scene.player
 		player.pickup_item(item, amount)
 		queue_free()
+
+func on_save(data_list: Dictionary) -> void:
+	if not spawner:
+		var save_data: Dictionary = {
+			
+		}
+		data_list[name] = save_data
+	
+func on_load(data: Dictionary) -> void:
+	if spawner:
+		queue_free()

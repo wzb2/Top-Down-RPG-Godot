@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://3mcd4ergd0cc"]
+
+[ext_resource type="Script" uid="uid://b3jrne8wnjv48" path="res://scripts/saver_and_loader.gd" id="1_su20m"]
+
+[node name="SaverAndLoader" type="Node"]
+script = ExtResource("1_su20m")
