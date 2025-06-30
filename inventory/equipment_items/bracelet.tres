@@ -18,7 +18,7 @@ effects_dict = {
 name = "Bracelet"
 description = "A shiny bracelet given to you by Bob. 
  + 50% speed
- - 90% resistance"
+ + 90% damage taken"
 texture_index = 5
 actions = Array[ExtResource("1_bra1m")]([ExtResource("2_kurln")])
 metadata/_custom_type_script = "uid://djrlnt3jgs12t"

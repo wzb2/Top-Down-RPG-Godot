@@ -68,12 +68,6 @@ func load_game() -> void:
 	
 	var player: Player = get_tree().current_scene.player
 	
-	for i in saved_player.player_inventory_slots:
-		if i.item:
-			print(i.item.name)
-		else:
-			print("no")
-	
 	player.equipment_inventory.slots = []
 	for slot in saved_player.player_equipment_inventory_slots:
 		player.equipment_inventory.slots.append(slot.duplicate(true))
