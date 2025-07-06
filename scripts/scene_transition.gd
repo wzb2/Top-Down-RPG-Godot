@@ -16,6 +16,7 @@ func _ready() -> void:
 	colorRect.hide()
 
 func fade_out() -> void:
+	SaverLoader.save_level()
 	get_tree().paused = true
 	transitioning = true
 	colorRect.modulate.a = 0

@@ -6,11 +6,7 @@ class_name Npc
 
 func _ready() -> void:
 	add_to_group("persist", true)
-	interact.connect(_on_interact)
 	
-
-func _on_interact() -> void:
-	dialog_box.start_dialog()
 
 func on_save(data_list: Dictionary) -> void:
 	var save_data: Dictionary = {

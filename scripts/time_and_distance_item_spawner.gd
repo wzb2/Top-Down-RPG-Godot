@@ -20,7 +20,6 @@ func _ready() -> void:
 	spawner.spawn_area_radius = spawn_area_radius
 	spawner.min_spawn_distance = min_spawn_distance
 	spawner.min_spawn_time = min_spawn_time
-	spawner.spawn_entity_on_start = spawn_entity_on_start
 	spawner.max_number_of_entities = max_number_of_entities
 	add_child(spawner)
 

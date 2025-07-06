@@ -6,7 +6,6 @@ class_name TimeAndDistanceEntitySpawner
 @export var min_spawn_time: float = 20
 @export var spawn_entity_on_start: bool = true
 @export_range(1, 99) var max_number_of_entities: int = 1
-@export var call_parent_ready_first: bool = false
 
 @onready var timer: Timer = $Timer
 
@@ -15,12 +14,10 @@ var far_enough: bool = false
 var timer_timeout_counter: int = 0
 
 func _ready() -> void:
+	super._ready()
 	timer.wait_time = min_spawn_time
-	if call_parent_ready_first:
-		get_parent()._ready()
 	if spawn_entity_on_start:
-		super._ready()
-		for i in range(max_number_of_entities):
+		for i in max_number_of_entities:
 			spawn_entity()
 
 func _process(_delta: float) -> void:
@@ -66,5 +63,5 @@ func on_load(data: Dictionary) -> void:
 	else:
 		timer.stop()
 	
-	for i in range(data["num_of_entities"]):
+	for i in data["num_of_entities"]:
 		spawn_entity()

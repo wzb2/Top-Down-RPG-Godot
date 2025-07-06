@@ -1,0 +1,43 @@
+[
+	[
+		[
+			{"name": "Bob", "text": "Hello!", "options": [{"text": "Next"}]},
+			{"name": "Bob", "text": "Do you like cheese?", "options": [{"text": "Yes", "go_to_branch_index": 1}, {"text": "No", "go_to_branch_index": 2}]}
+		],
+		[
+			{"name": "Bob", "text": "Yay! I found a shiny and will give it to you for a glowy green potion. ", "options": [{"text": "Ok", "go_to_tree_index": 1}, {"text": "I have it already!", "condition": "got_potion", "go_to_tree_index": 3, "start_next": true}]}
+		],
+		[
+			{"name": "Bob", "text": "How dare you", "options": [{"text": "Bye", "go_to_tree_index": 2}]}
+		]
+	],
+	
+	
+	[
+		[
+			{"name": "Bob", "text": "Have you found the potion yet?", "options": [{"text": "Yes", "condition": "got_potion", "go_to_tree_index": 3, "start_next": true}, {"text": "No"}]}
+		]
+	],
+	
+	
+	[
+		[
+			{"name": "Bob", "text": "You stikny fhjqwhfjkhfhwefhuioeqwhf qeofhuoqefhouhe fohoufh", "options": [{"text": "Ok"}]}
+		]
+	],
+	
+	
+	[
+		[
+			{"name": "Bob", "text": "Yay!           \nHere you go. ", "options": [{"text": "Thanks"}]},
+			{"name": "", "text": "Bob gave you a shiny bracelet", "options": [{"text": "Ok", "go_to_tree_index": 4}]}
+		]
+	],
+	
+	
+	[
+		[
+			{"name": "Bob", "text": "Yee!", "options": [{"text": "Bye"}]},
+		]
+	]
+]

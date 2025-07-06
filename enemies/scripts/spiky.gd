@@ -76,8 +76,6 @@ var current_state: States = States.IDLE:
 
 
 func _ready() -> void:
-	#damaged.connect(_on_damaged)
-	
 	last_seen_player_pos = player.position
 	last_seen_player_vel = player.velocity
 	
@@ -86,6 +84,7 @@ func _ready() -> void:
 	
 	raycast.target_position = vector_to_player
 	raycast.force_raycast_update()
+	super._ready()
 
 
 

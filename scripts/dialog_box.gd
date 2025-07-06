@@ -23,6 +23,8 @@ var current_dialog_tree_index: int = 0
 var current_dialog_branch_index: int = 0
 var current_dialog_index: int = 0
 
+var available_options: Array
+
 #func _ready() -> void:
 	#start_dialog()
 
@@ -41,9 +43,11 @@ func set_text_label(text: String, text_animation_speed: float = 50) -> void:
 	
 func set_answer_label(options: Array) -> void:
 	var string: String = ""
-	for i in len(options):
+	available_options = options.filter(func(option: Dictionary): return Globals.make_null_false(QuestData.data.get(option.get("condition"))) != Globals.make_null_false(option.get("invert_condition")) if option.get("condition") else true)
+	
+	for i in len(available_options):
 		string += "[" + str(i + 1) + "] "
-		string += options[i]["text"] + "   "
+		string += available_options[i]["text"] + "   "
 	answer_label.text = string
 
 func get_current_dialog_branch() -> Array:
@@ -70,10 +74,9 @@ func end_dialog() -> void:
 	dialog_ended.emit(current_dialog_tree_index, current_dialog_branch_index)
 
 func change_dialog(option_pressed_index: int) -> void:
-	var options: Array = get_current_dialog_branch()[current_dialog_index]["options"]
-	if option_pressed_index >= len(options):
+	if option_pressed_index >= len(available_options):
 		return
-	var option_data: Dictionary = options[option_pressed_index]
+	var option_data: Dictionary = available_options[option_pressed_index]
 	var new_branch = option_data.get("go_to_branch_index")
 	var new_tree = option_data.get("go_to_tree_index")
 	
@@ -86,6 +89,8 @@ func change_dialog(option_pressed_index: int) -> void:
 			end_dialog()
 			if new_tree:
 				current_dialog_tree_index = new_tree
+				if option_data.get("start_next"):
+					start_dialog()
 			return
 	
 	update_labels()

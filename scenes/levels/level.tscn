@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://bui6rnw3nnqtu"]
+[gd_scene load_steps=27 format=4 uid="uid://bui6rnw3nnqtu"]
 
 [ext_resource type="PackedScene" uid="uid://bldri7vfa8mmf" path="res://scenes/player.tscn" id="1_8p462"]
 [ext_resource type="Script" uid="uid://wq17ptosl0w8" path="res://scripts/level.gd" id="1_w5sr2"]
@@ -7,10 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://ddd6yr1cpsx81" path="res://scenes/time_and_distance_entity_spawner.tscn" id="4_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://ca7wooip2yyax" path="res://enemies/spiky.tscn" id="5_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://62ic8d0cptlr" path="res://scenes/time_and_distance_item_spawner.tscn" id="6_64w2a"]
-[ext_resource type="PackedScene" uid="uid://bh7mo4md4gu8n" path="res://scenes/test_npc.tscn" id="6_klq6b"]
+[ext_resource type="PackedScene" uid="uid://bh7mo4md4gu8n" path="res://npcs/test_npc.tscn" id="6_klq6b"]
 [ext_resource type="PackedScene" uid="uid://66mgenoncjlh" path="res://scenes/item_pickup.tscn" id="7_b121j"]
 [ext_resource type="Resource" uid="uid://x0tb5b0j8ds3" path="res://inventory/items/stick.tres" id="8_8iemx"]
 [ext_resource type="Resource" uid="uid://dy5ab36s16bpg" path="res://inventory/items/potion.tres" id="9_64w2a"]
+[ext_resource type="PackedScene" uid="uid://jvunfeif4cqy" path="res://npcs/test_npc2.tscn" id="9_qhnmj"]
 [ext_resource type="Resource" uid="uid://bro32hfbo13bn" path="res://inventory/items/bread.tres" id="10_fpun6"]
 [ext_resource type="Resource" uid="uid://s1qdaiwcq355" path="res://inventory/items/apple.tres" id="11_wc255"]
 [ext_resource type="Resource" uid="uid://c1iay8in1hmef" path="res://inventory/equipment_items/magic_gem.tres" id="13_wc255"]
@@ -855,6 +856,9 @@ max_number_of_entities = 4
 
 [node name="TestNpc" parent="World" instance=ExtResource("6_klq6b")]
 position = Vector2(43, 4)
+
+[node name="TestNpc2" parent="World" instance=ExtResource("9_qhnmj")]
+position = Vector2(154, -3)
 
 [node name="ItemPickup" parent="World" instance=ExtResource("7_b121j")]
 position = Vector2(-2, -18)

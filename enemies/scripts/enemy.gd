@@ -6,6 +6,8 @@ signal damaged
 
 @export var hp: float
 @export var death_particles: PackedScene
+@export var quest_data_to_set_on_death: String = ""
+@export var quest_data: bool
 
 @onready var player: Player = get_tree().current_scene.player
 @onready var tilemap_floor: TileMapLayer = get_tree().current_scene.tilemap_floor
@@ -29,6 +31,8 @@ func damage(amount: float) -> void:
 
 func _notification(object):
 	if object == NOTIFICATION_PREDELETE:
+		if quest_data_to_set_on_death and quest_data:
+			QuestData.data[quest_data_to_set_on_death] = quest_data
 		if death_particles and hp <= 0:
 			var particles: Node2D = death_particles.instantiate()
 			particles.position = position

@@ -7,7 +7,6 @@ class_name SceneChanger
 @export var new_player_pos: Vector2
 
 func _on_body_entered(_area: PhysicsBody2D) -> void:
-	SaverLoader.save_level()
 	if relative_postioning:
 		SceneTransitionManager.change_scene(next_scene_path, get_tree().current_scene.player.position + new_player_pos)
 	else:
