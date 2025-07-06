@@ -72,6 +72,8 @@ func load_game() -> void:
 	if not saved_player:
 		return
 	
+	clear_temp_levels()
+	
 	get_tree().change_scene_to_file("res://scenes/levels/" + saved_player.current_level_name + ".tscn")
 	while not get_tree().current_scene:
 		await get_tree().process_frame
@@ -128,4 +130,3 @@ func load_level() -> void:
 					i.on_load(saved_level.data[i.name])
 				else:
 					i.queue_free()
-					print("dxfghjkl")

@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=4 uid="uid://bi85gqp76cn5n"]
+[gd_scene load_steps=16 format=4 uid="uid://bi85gqp76cn5n"]
 
 [ext_resource type="Script" uid="uid://wq17ptosl0w8" path="res://scripts/level.gd" id="1_geyuh"]
 [ext_resource type="Texture2D" uid="uid://dq7y527xh24g7" path="res://images/unfinished_tilemap.png" id="2_4b82f"]
 [ext_resource type="PackedScene" uid="uid://bldri7vfa8mmf" path="res://scenes/player.tscn" id="3_7t815"]
+[ext_resource type="PackedScene" uid="uid://krska7y0wrat" path="res://npcs/test_npc2_cave.tscn" id="4_20r03"]
 [ext_resource type="PackedScene" uid="uid://ca7wooip2yyax" path="res://enemies/spiky.tscn" id="4_kwq8c"]
 [ext_resource type="PackedScene" uid="uid://cypr10uotbel" path="res://scenes/scene_changer.tscn" id="4_ujjjs"]
 [ext_resource type="PackedScene" uid="uid://dhessxhydpi2p" path="res://scenes/camera.tscn" id="16_5a75g"]
@@ -827,7 +828,10 @@ use_parent_material = true
 tile_set = SubResource("TileSet_2r41h")
 
 [node name="Player" parent="World" instance=ExtResource("3_7t815")]
-position = Vector2(81, 50)
+position = Vector2(78, 50)
+
+[node name="TestNpc" parent="World" instance=ExtResource("4_20r03")]
+position = Vector2(111, 23)
 
 [node name="Spiky" parent="World" instance=ExtResource("4_kwq8c")]
 position = Vector2(111, 23)

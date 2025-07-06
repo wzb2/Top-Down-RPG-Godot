@@ -15,18 +15,14 @@ var player_direction: Vector2
 func _ready() -> void:
 	colorRect.hide()
 
-func fade_out() -> void:
+func pause_and_fade_out() -> void:
 	SaverLoader.save_level()
 	get_tree().paused = true
-	transitioning = true
-	colorRect.modulate.a = 0
-	colorRect.show()
-	var tween = get_tree().create_tween()
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(colorRect, "modulate:a", 1, TRANSITION_TIME)
-	tween.finished.connect(fade_in)
+	FadeTransition.fade_out()
+	await FadeTransition.faded_out
+	load_scene_and_fade_in()
 
-func fade_in() -> void:
+func load_scene_and_fade_in() -> void:
 	get_tree().change_scene_to_file(scene_path)
 	while not get_tree().current_scene:
 		await get_tree().process_frame
@@ -58,14 +54,10 @@ func fade_in() -> void:
 	
 	get_tree().paused = true
 	
-	colorRect.modulate.a = 1
-	colorRect.show()
-	var tween = get_tree().create_tween()
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(colorRect, "modulate:a", 0, TRANSITION_TIME)
-	await tween.finished
-	colorRect.hide()
-	transitioning = false
+	FadeTransition.fade_in()
+	
+	await FadeTransition.faded_in
+	
 	get_tree().paused = false
 
 func change_scene(path: String, new_player_pos: Vector2) -> void:
@@ -76,4 +68,4 @@ func change_scene(path: String, new_player_pos: Vector2) -> void:
 		player_hp = player.hp
 		player_stamina = player.stamina
 		player_direction = (new_player_pos - player.position).normalized()
-		fade_out()
+		pause_and_fade_out()

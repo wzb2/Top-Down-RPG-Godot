@@ -19,7 +19,8 @@ config/icon="res://icon.svg"
 
 SceneTransitionManager="*res://scenes/scene_transition.tscn"
 SaverLoader="*res://scenes/saver_and_loader.tscn"
-QuestData="*res://scripts/quest_state_data.gd"
+QuestData="*res://scripts/quest_data.gd"
+FadeTransition="*res://scenes/fade_transition.tscn"
 
 [display]
 

@@ -31,9 +31,9 @@ func damage(amount: float) -> void:
 
 func _notification(object):
 	if object == NOTIFICATION_PREDELETE:
-		if quest_data_to_set_on_death and quest_data:
-			QuestData.data[quest_data_to_set_on_death] = quest_data
 		if death_particles and hp <= 0:
+			if quest_data_to_set_on_death and quest_data:
+				QuestData.data[quest_data_to_set_on_death] = quest_data
 			var particles: Node2D = death_particles.instantiate()
 			particles.position = position
 			add_sibling(particles)
