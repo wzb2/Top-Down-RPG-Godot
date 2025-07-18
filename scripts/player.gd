@@ -7,7 +7,7 @@ const FRICTION: float = 0.85
 
 const NORMAL_SPEED: float = 8
 const TIRED_SPEED: float = 5
-const DASH_SPEED_MULTIPLIER: float = 80
+const DASH_SPEED_MULTIPLIER: float = 50
 const SPRINT_SPEED_MULTIPLIER: float = 1.75
 
 const MAX_VELOCITY: float = 500
@@ -22,10 +22,12 @@ const SPRINT_STAMINA_DECREASE: float = 0.2
 
 const MAX_HP: float = 100
 
-const DAMAGE: float = 1
-const TIRED_DAMAGE_MULTIPLIER: float = 0.2
-const KNOCKBACK: float = 200
-const TIRED_KNOCKBACK: float = 50
+const SLICE_DAMAGE: float = 1
+const STAB_DAMAGE: float = 2
+const TIRED_DAMAGE_MULTIPLIER: float = 0.5
+const SLICE_KNOCKBACK: float = 200
+const STAB_KNOCKBACK: float = 75
+const TIRED_KNOCKBACK_MULTIPLIER: float = 0.25
 
 const INTERACT_DISTANCE: float = 24
 
@@ -45,10 +47,10 @@ const COLLIDE_VELOCITY_MULTIPLIER: float = 0.8
 
 @onready var animation_tree: AnimationTree = $PlayerAnimationTree
 @onready var attack: Node2D = $Attack
-@onready var attack_animation_player: AnimationPlayer = $Attack/SliceAnimationPlayer
-@onready var attack_collision_shape: CollisionShape2D = $Attack/AttackArea2D/CollisionShape2D
+@onready var attack_animation_player: AnimationPlayer = $Attack/AttackAnimationPlayer
+@onready var slice_collision_shape: CollisionShape2D = $Attack/AttackArea2D/SliceCollisionShape2D
+@onready var stab_collision_shape: CollisionShape2D = $Attack/AttackArea2D/StabCollisionShape2D
 @onready var player_sprite: Sprite2D = $PlayerSprite
-@onready var slice_sprite: Sprite2D = $Attack/Slice
 @onready var attack_wall_raycast: RayCast2D = $AttackRayCast2D
 @onready var interact_raycast: RayCast2D = $InteractRayCast2D
 @onready var interact_wall_check_raycast: RayCast2D = $InteractWallCheckRaycast2D
@@ -69,6 +71,32 @@ var sprinting: bool = false
 var tired: bool = false
 
 var effects_dict: Dictionary = EquipmentItem.DEFAULT_EFFECTS.duplicate()
+
+var slicing: bool:
+	get():
+		return attack_animation_player.assigned_animation == "Slice"
+var stabbing: bool:
+	get():
+		return attack_animation_player.assigned_animation == "Stab"
+
+var base_damage: float:
+	get():
+		if slicing:
+			return SLICE_DAMAGE
+		elif stabbing:
+			return STAB_DAMAGE
+		return 0
+
+var knockback: float:
+	get():
+		var kb: float = 0
+		if slicing:
+			kb = SLICE_KNOCKBACK
+		elif stabbing:
+			kb = STAB_KNOCKBACK
+		if tired:
+			kb *= TIRED_KNOCKBACK_MULTIPLIER
+		return kb
 
 var speed: float:
 	get():
@@ -112,7 +140,8 @@ var current_jump_velocity: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	attack_collision_shape.disabled = true
+	slice_collision_shape.disabled = true
+	stab_collision_shape.disabled = true
 	
 	velocity = Vector2.ZERO
 
@@ -121,17 +150,24 @@ func _physics_process(_delta: float) -> void:
 	movement(_delta)
 	jump_and_floor_damage_update()
 	player_animation()
-	
+
 
 
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_pressed("jump"):
 		jump()
-	if Input.is_action_just_pressed("attack"):
+		
+	if Input.is_action_just_pressed("dash"):
 		if not tired:
 			unmodified_velocity += direction * DASH_SPEED_MULTIPLIER
+			
+	if Input.is_action_just_pressed("slice"):
 		attack_animation_player.play("Slice")
+		
+	if Input.is_action_just_pressed("stab"):
+		attack_animation_player.play("Stab")
+		
 	if Input.is_action_just_pressed("interact"):
 		interact_raycast.target_position = direction * INTERACT_DISTANCE
 		interact_wall_check_raycast.target_position = direction * INTERACT_DISTANCE
@@ -150,7 +186,7 @@ func update_inputs() -> void:
 	else:
 		sprinting = false
 		movement_vector = Vector2.ZERO
-	if movement_vector:
+	if movement_vector and not (stabbing and attack_animation_player.is_playing()):
 		direction = movement_vector.normalized()
 
 
@@ -168,17 +204,23 @@ func movement(_delta) -> void:
 	var stamina_increase: float = 1 - unmodified_velocity.length() * STAMINA_REGEN_REDUCTION_MULTIPLIER
 	stamina += stamina_increase * (_delta * STAMINA_REGEN_RATE)
 	
-	# slice depth sorting and collision shape toggle
+	# attack depth sorting and collision shape toggle
 	if attack_animation_player.is_playing():
-		attack_collision_shape.disabled = false
-		var attack_angle = direction.angle() - deg_to_rad(90)
-		attack.global_rotation = attack_angle
-		if attack_angle >= deg_to_rad(-90) and attack_angle <= deg_to_rad(180):
+		if slicing:
+			slice_collision_shape.disabled = false
+		elif stabbing:
+			stab_collision_shape.disabled = false
+		
+		attack.global_rotation = direction.angle() - deg_to_rad(90)
+		
+		if Vector2.from_angle(direction.angle()).y > 0.2:
 			attack.z_index = 0
 		else:
 			attack.z_index = -1
 	else:
-		attack_collision_shape.disabled = true
+		slice_collision_shape.disabled = true
+		stab_collision_shape.disabled = true
+	
 	
 	# sprint
 	if sprinting and not tired:
@@ -200,7 +242,8 @@ func movement(_delta) -> void:
 
 func jump_and_floor_damage_update():
 	if not on_ground:
-		attack_collision_shape.disabled = true # possibly replace with an attacking in air state for flying enemies? or just have the enemy use the player jump height
+		slice_collision_shape.disabled = true # possibly replace with an attacking in air state for flying enemies? or just have the enemy use the player jump height
+		stab_collision_shape.disabled = true
 		attack_animation_player.stop()
 		current_jump_velocity -= JUMP_GRAVITY
 		current_jump_height -= current_jump_velocity
@@ -248,10 +291,9 @@ func _on_attack_area_2d_body_entered(body: Enemy) -> void:
 	
 	camera.camera_bump(Vector2(1, 1), 0.05, Vector2(0.2, 0.2))
 	
-	var new_knockback: float = TIRED_KNOCKBACK if tired else KNOCKBACK
-	var damage_with_modifier: float = DAMAGE + effects_dict["damage_out_modifier"]
+	var damage_with_modifier: float = base_damage + effects_dict["damage_out_modifier"]
 	var damage_with_multiplier: float = (TIRED_DAMAGE_MULTIPLIER * damage_with_modifier if tired else damage_with_modifier) * effects_dict["damage_out_multiplier"]
 	if not body.invincible and not attack_wall_raycast.is_colliding():
-		body.velocity += direction * new_knockback
+		body.velocity += direction * knockback
 		body.velocity += velocity.rotated(deg_to_rad(randf() * -60))
 		body.damage(damage_with_multiplier)

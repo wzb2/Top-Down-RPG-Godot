@@ -1,9 +1,9 @@
-[gd_scene load_steps=28 format=3 uid="uid://bldri7vfa8mmf"]
+[gd_scene load_steps=30 format=3 uid="uid://bldri7vfa8mmf"]
 
 [ext_resource type="Script" uid="uid://3pksvauxxi11" path="res://scripts/player.gd" id="1_7ffgw"]
 [ext_resource type="Resource" uid="uid://d2gei2l8ewwwq" path="res://inventory/player_inventory.tres" id="2_fjrip"]
 [ext_resource type="Texture2D" uid="uid://dt5fjryv4om6x" path="res://images/Guy_Spritesheet.png" id="2_qhqgy"]
-[ext_resource type="Texture2D" uid="uid://dnmcxtp2lxp8y" path="res://images/Slice_Spritesheet.png" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://dnmcxtp2lxp8y" path="res://images/Attack_Spritesheet.png" id="3_qhqgy"]
 [ext_resource type="Resource" uid="uid://vrbveasj1k76" path="res://inventory/player_equipment_inventory.tres" id="3_ur7pv"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c0w438tluwp62" path="res://scenes/player_animation_state_machine.tres" id="4_dqkch"]
 [ext_resource type="Resource" uid="uid://b15k2slq8d8n8" path="res://inventory/player_equiped_accessories_inventory.tres" id="4_y4r1p"]
@@ -174,6 +174,10 @@ node_connections = [&"TimeScale", 0, &"PlayerAnimationStates", &"output", 0, &"T
 radius = 3.0
 height = 14.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d2wvv"]
+radius = 1.0
+height = 10.0
+
 [sub_resource type="Animation" id="Animation_qlg0r"]
 length = 0.001
 
@@ -183,7 +187,7 @@ length = 0.35
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Slice:frame")
+tracks/0/path = NodePath("AttackSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -193,10 +197,27 @@ tracks/0/keys = {
 "values": [3, 0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_f1ej7"]
+resource_name = "Stab"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.15, 0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 4, 5, 6, 7]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tuyoq"]
 _data = {
 &"RESET": SubResource("Animation_qlg0r"),
-&"Slice": SubResource("Animation_qhqgy")
+&"Slice": SubResource("Animation_qhqgy"),
+&"Stab": SubResource("Animation_f1ej7")
 }
 
 [node name="Player" type="CharacterBody2D"]
@@ -219,6 +240,7 @@ position = Vector2(0, -6)
 texture = ExtResource("2_qhqgy")
 hframes = 4
 vframes = 4
+frame = 1
 
 [node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -253,23 +275,27 @@ hit_from_inside = true
 [node name="Attack" type="Node2D" parent="."]
 position = Vector2(0, -6)
 
-[node name="Slice" type="Sprite2D" parent="Attack"]
+[node name="AttackSprite" type="Sprite2D" parent="Attack"]
 position = Vector2(0, 5)
 texture = ExtResource("3_qhqgy")
 hframes = 2
-vframes = 2
-frame = 3
+vframes = 4
+frame = 7
 
 [node name="AttackArea2D" type="Area2D" parent="Attack"]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack/AttackArea2D"]
+[node name="SliceCollisionShape2D" type="CollisionShape2D" parent="Attack/AttackArea2D"]
 position = Vector2(0, 8)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_tuyoq")
 
-[node name="SliceAnimationPlayer" type="AnimationPlayer" parent="Attack"]
+[node name="StabCollisionShape2D" type="CollisionShape2D" parent="Attack/AttackArea2D"]
+position = Vector2(0, 8)
+shape = SubResource("CapsuleShape2D_d2wvv")
+
+[node name="AttackAnimationPlayer" type="AnimationPlayer" parent="Attack"]
 libraries = {
 &"": SubResource("AnimationLibrary_tuyoq")
 }
