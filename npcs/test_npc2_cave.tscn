@@ -41,6 +41,9 @@ position = Vector2(0, -3)
 shape = SubResource("CircleShape2D_a1j51")
 
 [node name="WanderComponent" parent="." instance=ExtResource("4_covgw")]
+min_delay = 0.1
+max_delay = 1.0
+speed = 25.0
 
 [connection signal="interact" from="." to="." method="_on_interact"]
 [connection signal="dialog_ended" from="DialogBox" to="." method="_on_dialog_box_dialog_ended"]

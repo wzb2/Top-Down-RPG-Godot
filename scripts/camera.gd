@@ -4,7 +4,7 @@ class_name Camera
 
 const ZOOM_SPEED: float = 5
 const NORMAL_SMOOTHING_SPEED: float = 4
-const ZOOING_SMOOTHING_SPEED: float = 1.3
+const ZOOMING_SMOOTHING_SPEED: float = 1.3
 const ZOOM_OFFSET_MULTIPLIER: Vector2 = Vector2(0.012, 0.015)
 
 const MAX_CAMERA_ZOOM_POSITION_OFFSET: float = 150
@@ -14,6 +14,10 @@ const BUMP_DURATION: float = 0.05
 
 var zoom_setpoint: Vector2 = Vector2(1, 1)
 var zooming: bool = false
+var follow_player: bool = true:
+	set(value):
+		position_smoothing_speed = NORMAL_SMOOTHING_SPEED
+		follow_player = value
 
 var target_pos: Vector2 = position
 
@@ -37,21 +41,21 @@ func _physics_process(delta: float) -> void:
 	position = Globals.update_proportional_controller_vector(position, target_pos, position_smoothing_speed, delta)
 
 func update_pos() -> void:
-	# update camera target_pos
-	if zooming:
-		target_pos = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
-		if target_pos.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
-			target_pos = target_pos.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
-		target_pos += player.position
-		zoom_setpoint = Vector2(0.6, 0.6)
-		position_smoothing_speed = ZOOING_SMOOTHING_SPEED
-	else:
-		target_pos = player.position
-		zoom_setpoint = Vector2(1, 1)
-		position_smoothing_speed = NORMAL_SMOOTHING_SPEED
+	if follow_player:
+		if zooming:
+			target_pos = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
+			if target_pos.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
+				target_pos = target_pos.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
+			target_pos += player.position
+			zoom_setpoint = Vector2(0.6, 0.6)
+			position_smoothing_speed = ZOOMING_SMOOTHING_SPEED
+		else:
+			target_pos = player.position
+			zoom_setpoint = Vector2(1, 1)
+			position_smoothing_speed = NORMAL_SMOOTHING_SPEED
 
 func update_camera_bump() -> void:
-	if player.collide && player.velocity.length() > player.BUMP_VELOCITY_THRESHOLD:
+	if player.collide && player.velocity.length() > Player.BUMP_VELOCITY_THRESHOLD:
 		camera_bump(player.velocity * BUMP_MULTIPLIER, BUMP_DURATION, Vector2(0.2, 0.2))
 
 func camera_bump(vector: Vector2, duration: float, min_percent: Vector2 = Vector2.ZERO) -> void:

@@ -3,6 +3,7 @@ extends CanvasLayer
 class_name DialogBox
 
 signal dialog_ended(tree: int, branch: int)
+signal dialog_changed(tree: int, branch_before_change: int, index_before_change: int, branch_after_change: int, index_after_change: int)
 
 @export_file("*.json") var dialog_path: String:
 	set(value):
@@ -77,13 +78,15 @@ func change_dialog(option_pressed_index: int) -> void:
 	if option_pressed_index >= len(available_options):
 		return
 	var option_data: Dictionary = available_options[option_pressed_index]
-	var new_branch = option_data.get("go_to_branch_index")
+	var new_branch_index = option_data.get("go_to_branch_index")
 	var new_tree = option_data.get("go_to_tree_index")
 	
-	if new_branch:
-		current_dialog_branch_index = new_branch
+	if new_branch_index:
+		dialog_changed.emit(current_dialog_tree_index, current_dialog_branch_index, current_dialog_index, new_branch_index, 0)
+		current_dialog_branch_index = new_branch_index
 		current_dialog_index = 0
 	else:
+		dialog_changed.emit(current_dialog_tree_index, current_dialog_branch_index, current_dialog_index, current_dialog_branch_index, current_dialog_index + 1)
 		current_dialog_index += 1
 		if current_dialog_index >= len(get_current_dialog_branch()):
 			end_dialog()

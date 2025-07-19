@@ -19,6 +19,7 @@ const TIRED_RESET_PERCENTAGE_THRESHOLD: float = 0.35
 const STAMINA_REGEN_RATE: float = 20
 const MAX_STAMNA: float = 100
 const SPRINT_STAMINA_DECREASE: float = 0.2
+const DASH_STAMINA_DECREASE: float = 5
 
 const MAX_HP: float = 100
 
@@ -160,6 +161,7 @@ func _input(_event: InputEvent) -> void:
 		
 	if Input.is_action_just_pressed("dash"):
 		if not tired:
+			stamina -= DASH_STAMINA_DECREASE
 			unmodified_velocity += direction * DASH_SPEED_MULTIPLIER
 			
 	if Input.is_action_just_pressed("slice"):

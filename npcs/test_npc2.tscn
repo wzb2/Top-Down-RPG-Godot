@@ -40,4 +40,5 @@ position = Vector2(0, -3)
 shape = SubResource("CircleShape2D_a1j51")
 
 [connection signal="interact" from="." to="." method="_on_interact"]
+[connection signal="dialog_changed" from="DialogBox" to="." method="_on_dialog_box_dialog_changed"]
 [connection signal="dialog_ended" from="DialogBox" to="." method="_on_dialog_box_dialog_ended"]
