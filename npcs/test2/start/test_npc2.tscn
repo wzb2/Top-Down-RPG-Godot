@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://jvunfeif4cqy"]
 
-[ext_resource type="Script" uid="uid://c8t3boi0kn2j2" path="res://npcs/scripts/test_npc2.gd" id="1_o062k"]
+[ext_resource type="Script" uid="uid://c8t3boi0kn2j2" path="res://npcs/test2/start/test_npc2.gd" id="1_o062k"]
 [ext_resource type="PackedScene" uid="uid://cc130nc622hsx" path="res://scenes/dialog_box.tscn" id="2_btkux"]
 [ext_resource type="Texture2D" uid="uid://dnimcq80u6rp2" path="res://images/thing_spritesheet.png" id="3_jxu2h"]
 
@@ -18,7 +18,7 @@ dialog_box = NodePath("DialogBox")
 metadata/_custom_type_script = "uid://neh27htwr32y"
 
 [node name="DialogBox" parent="." instance=ExtResource("2_btkux")]
-dialog_path = "res://npcs/dialog/test2.json"
+dialog_path = "res://npcs/test2/start/test2.json"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -4)

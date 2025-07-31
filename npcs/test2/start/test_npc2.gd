@@ -4,6 +4,7 @@ extends Npc
 @onready var camera: Camera = get_tree().current_scene.camera
 
 func _on_dialog_box_dialog_ended(tree: int, branch: int) -> void:
+	camera.follow_player = true
 	if branch == 0 and tree == 3:
 		QuestData.data["jimbob_happy"] = true
 		FadeTransition.fade_out()

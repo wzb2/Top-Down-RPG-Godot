@@ -1,7 +1,7 @@
 [gd_scene load_steps=16 format=3 uid="uid://ca7wooip2yyax"]
 
 [ext_resource type="Texture2D" uid="uid://rcoo8j7yja5m" path="res://images/Spiky_Spritesheet.png" id="1_ujxy8"]
-[ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://enemies/scripts/spiky.gd" id="1_ul80s"]
+[ext_resource type="Script" uid="uid://c70vfk0ric2c1" path="res://enemies/spiky/spiky.gd" id="1_ul80s"]
 [ext_resource type="PackedScene" uid="uid://ceqt3n3rkvxhh" path="res://scenes/enemy_die_particles.tscn" id="2_k4472"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k4472"]

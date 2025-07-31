@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://wq17ptosl0w8" path="res://scripts/level.gd" id="1_geyuh"]
 [ext_resource type="Texture2D" uid="uid://dq7y527xh24g7" path="res://images/unfinished_tilemap.png" id="2_4b82f"]
 [ext_resource type="PackedScene" uid="uid://bldri7vfa8mmf" path="res://scenes/player.tscn" id="3_7t815"]
-[ext_resource type="PackedScene" uid="uid://krska7y0wrat" path="res://npcs/test_npc2_cave.tscn" id="4_20r03"]
-[ext_resource type="PackedScene" uid="uid://ca7wooip2yyax" path="res://enemies/spiky.tscn" id="4_kwq8c"]
+[ext_resource type="PackedScene" uid="uid://krska7y0wrat" path="res://npcs/test2/cave/test_npc2_cave.tscn" id="4_20r03"]
+[ext_resource type="PackedScene" uid="uid://ca7wooip2yyax" path="res://enemies/spiky/spiky.tscn" id="4_kwq8c"]
 [ext_resource type="PackedScene" uid="uid://cypr10uotbel" path="res://scenes/scene_changer.tscn" id="4_ujjjs"]
 [ext_resource type="PackedScene" uid="uid://dhessxhydpi2p" path="res://scenes/camera.tscn" id="16_5a75g"]
 

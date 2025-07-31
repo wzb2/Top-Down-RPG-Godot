@@ -1,13 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://br6xpa85kjgj6"]
+[gd_scene load_steps=6 format=3 uid="uid://br6xpa85kjgj6"]
 
 [ext_resource type="Script" uid="uid://bosdtqrry2lmq" path="res://scripts/game_menu.gd" id="1_qdaa4"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdaa4"]
-bg_color = Color(0.205117, 0.205117, 0.205117, 0.784314)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qdaa4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrsc2"]
 bg_color = Color(0.203922, 0.203922, 0.203922, 0.784314)
@@ -22,6 +17,9 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+
+[sub_resource type="Theme" id="Theme_qdaa4"]
+default_font_size = 5
 
 [node name="GameMenu" type="CanvasLayer"]
 layer = 2
@@ -57,29 +55,45 @@ offset_bottom = 60.0
 grow_horizontal = 2
 
 [node name="ResumeButton" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(75, 12)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
-theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qdaa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ysvk1")
 text = "Resume"
 
 [node name="SaveButton" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(75, 12)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
-theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qdaa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ysvk1")
 text = "Save"
 
-[node name="LoadButton" type="Button" parent="Control/VBoxContainer"]
+[node name="TitleScreenButton" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(75, 12)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
-theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qdaa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ysvk1")
-text = "Load"
+text = "Return to Title Screen"
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="Control/VBoxContainer/TitleScreenButton"]
+initial_position = 1
+size = Vector2i(100, 50)
+unresizable = true
+borderless = true
+popup_window = true
+min_size = Vector2i(1, 1)
+max_size = Vector2i(100, 50)
+theme = SubResource("Theme_qdaa4")
+ok_button_text = "Continue"
+dialog_text = "You will lose any unsaved progress. "
 
 [connection signal="pressed" from="Control/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="Control/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/TitleScreenButton" to="." method="_on_title_screen_button_pressed"]
+[connection signal="confirmed" from="Control/VBoxContainer/TitleScreenButton/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

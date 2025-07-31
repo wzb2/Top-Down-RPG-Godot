@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 func update_pos() -> void:
 	if follow_player:
 		if zooming:
-			target_pos = player.velocity * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
+			target_pos = (Vector2.ZERO if player.collide else player.velocity) * get_viewport_rect().size * ZOOM_OFFSET_MULTIPLIER
 			if target_pos.length() > MAX_CAMERA_ZOOM_POSITION_OFFSET:
 				target_pos = target_pos.normalized() * MAX_CAMERA_ZOOM_POSITION_OFFSET
 			target_pos += player.position

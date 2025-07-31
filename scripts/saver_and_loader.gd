@@ -1,13 +1,17 @@
 extends Node
 
-class_name SaverAndLoader
-
 @onready var current_level_name: String:
 	get:
 		return get_tree().current_scene.scene_file_path.get_file().get_basename()
 
-const SAVE_FOLDER_PATH: String = "user://saves"
-const PLAYER_SAVE_PATH: String = "user://saves/player.tres"
+var current_save_folder: int
+
+var save_folder_path: String:
+	get():
+		return "user://saves/" + str(current_save_folder)
+var player_save_path: String:
+	get():
+		return "user://saves/" + str(current_save_folder) + "/player.tres"
 
 func _ready() -> void:
 	var dir = DirAccess.open("user://")
@@ -18,12 +22,13 @@ func _ready() -> void:
 
 
 func clear_temp_levels() -> void:
-	var dir = DirAccess.open(SAVE_FOLDER_PATH)
-	var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
-	var temp_levels: Array = level_save_list.filter(func(file_name: String): return file_name.begins_with("temp_")) as Array[String]
-	for i in temp_levels:
-		var path: String = SAVE_FOLDER_PATH + "/" + i
-		dir.remove(path)
+	if current_save_folder:
+		var dir = DirAccess.open(save_folder_path)
+		var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
+		var temp_levels: Array = level_save_list.filter(func(file_name: String): return file_name.begins_with("temp_")) as Array[String]
+		for i in temp_levels:
+			var path: String = save_folder_path + "/" + i
+			dir.remove(path)
 
 
 func save_game() -> void:
@@ -41,18 +46,18 @@ func save_game() -> void:
 	
 	save_level()
 	
-	var dir = DirAccess.open(SAVE_FOLDER_PATH)
+	var dir = DirAccess.open(save_folder_path)
 	var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
 	var temp_levels: Array = level_save_list.filter(func(file_name: String): return file_name.begins_with("temp_")) as Array[String]
 	for i in temp_levels:
-		var path: String = SAVE_FOLDER_PATH + "/" + i
+		var path: String = save_folder_path + "/" + i
 		if FileAccess.file_exists(path):
 			var temp_level_save: SavedLevel = SafeResourceLoader.load(path)
 			if temp_level_save:
 				var perm_level_save: SavedLevel = temp_level_save.duplicate()
-				ResourceSaver.save(perm_level_save, SAVE_FOLDER_PATH + "/" + i.replace("temp_", ""))
+				ResourceSaver.save(perm_level_save, save_folder_path + "/" + i.replace("temp_", ""))
 	
-	ResourceSaver.save(saved_player, "user://saves/player.tres")#, ResourceSaver.FLAG_BUNDLE_RESOURCES)
+	ResourceSaver.save(saved_player, player_save_path)#, ResourceSaver.FLAG_BUNDLE_RESOURCES)
 
 func save_level() -> void:
 	var saved_level: SavedLevel = SavedLevel.new()
@@ -60,19 +65,21 @@ func save_level() -> void:
 	for i in get_tree().get_nodes_in_group("persist"):
 		i.on_save(saved_level.data)
 	
-	ResourceSaver.save(saved_level, "user://saves/temp_" + current_level_name + ".tres")
+	ResourceSaver.save(saved_level, save_folder_path + "/temp_" + current_level_name + ".tres")
 
 
 func load_game() -> void:
-	if not FileAccess.file_exists(PLAYER_SAVE_PATH):
+	if not FileAccess.file_exists(player_save_path):
 		return
 	
-	var saved_player: SavedPlayer = SafeResourceLoader.load(PLAYER_SAVE_PATH)
+	var saved_player: SavedPlayer = SafeResourceLoader.load(player_save_path)
 	
 	if not saved_player:
 		return
 	
 	clear_temp_levels()
+	
+	QuestData.data = saved_player.quest_data
 	
 	get_tree().change_scene_to_file("res://scenes/levels/" + saved_player.current_level_name + ".tscn")
 	while not get_tree().current_scene:
@@ -98,7 +105,6 @@ func load_game() -> void:
 	
 	player.hp = saved_player.player_hp
 	player.position = saved_player.player_position
-	QuestData.data = saved_player.quest_data
 	
 	
 	player.inventory_ui.upadte_all_slots()
@@ -107,21 +113,21 @@ func load_game() -> void:
 	get_tree().current_scene.camera.target_pos = player.position
 	player.hud.snap()
 	
-	var dir = DirAccess.open(SAVE_FOLDER_PATH)
+	var dir = DirAccess.open(save_folder_path)
 	var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
 	var perm_levels: Array = level_save_list.filter(func(file_name: String): return not file_name.begins_with("temp_")) as Array[String]
 	for i in perm_levels:
-		var path: String = SAVE_FOLDER_PATH + "/" + i
+		var path: String = save_folder_path + "/" + i
 		if FileAccess.file_exists(path):
 			var perm_level_save: SavedLevel = SafeResourceLoader.load(path)
 			if perm_level_save:
 				var temp_level_save: SavedLevel = perm_level_save.duplicate()
-				ResourceSaver.save(temp_level_save, SAVE_FOLDER_PATH + "/temp_" + i)
+				ResourceSaver.save(temp_level_save, save_folder_path + "/temp_" + i)
 	
 	load_level()
 
 func load_level() -> void:
-	var path: String = "user://saves/temp_" + current_level_name + ".tres"
+	var path: String = save_folder_path + "/temp_" + current_level_name + ".tres"
 	if FileAccess.file_exists(path):
 		var saved_level: SavedLevel = SafeResourceLoader.load(path)
 		if saved_level:
@@ -130,3 +136,35 @@ func load_level() -> void:
 					i.on_load(saved_level.data[i.name])
 				else:
 					i.queue_free()
+
+
+func new_game() -> void:
+	var dir = DirAccess.open("user://saves")
+	var number_of_saves = len(dir.get_directories())
+	dir.make_dir(str(number_of_saves))
+	current_save_folder = number_of_saves
+	
+	FadeTransition.fade_out()
+	await FadeTransition.faded_out
+	
+	get_tree().change_scene_to_file("res://scenes/levels/level.tscn")	
+	while not get_tree().current_scene:
+		await get_tree().process_frame
+		
+	save_game()
+	
+	get_tree().current_scene.player.hud.snap()
+	
+	get_tree().paused = true
+	
+	FadeTransition.fade_in()
+	await FadeTransition.faded_in
+	
+	get_tree().paused = false
+
+
+func save_options() -> void:
+	pass
+	
+func load_options() -> void:
+	pass
