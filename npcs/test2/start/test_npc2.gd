@@ -6,7 +6,7 @@ extends Npc
 func _on_dialog_box_dialog_ended(tree: int, branch: int) -> void:
 	camera.follow_player = true
 	if branch == 0 and tree == 3:
-		QuestData.data["jimbob_happy"] = true
+		GlobalData.quest_data["jimbob_happy"] = true
 		FadeTransition.fade_out()
 		await FadeTransition.faded_out
 		FadeTransition.fade_in()

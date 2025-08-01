@@ -6,6 +6,8 @@ extends Node
 
 var current_save_folder: int
 
+const PREFERENCES_SAVE_PATH: String = "user://prefs.dat"
+
 var save_folder_path: String:
 	get():
 		return "user://saves/" + str(current_save_folder)
@@ -19,6 +21,7 @@ func _ready() -> void:
 		dir.make_dir("saves")
 	else:
 		clear_temp_levels()
+	load_preferences()
 
 
 func clear_temp_levels() -> void:
@@ -42,7 +45,7 @@ func save_game() -> void:
 	saved_player.player_inventory_slots = player.inventory.slots.duplicate()
 	saved_player.player_hp = player.hp
 	saved_player.player_position = player.position
-	saved_player.quest_data = QuestData.data
+	saved_player.quest_data = GlobalData.quest_data
 	
 	save_level()
 	
@@ -79,7 +82,7 @@ func load_game() -> void:
 	
 	clear_temp_levels()
 	
-	QuestData.data = saved_player.quest_data
+	GlobalData.quest_data = saved_player.quest_data
 	
 	get_tree().change_scene_to_file("res://scenes/levels/" + saved_player.current_level_name + ".tscn")
 	while not get_tree().current_scene:
@@ -163,8 +166,13 @@ func new_game() -> void:
 	get_tree().paused = false
 
 
-func save_options() -> void:
-	pass
+func save_preferences() -> void:
+	var prefs = FileAccess.open(PREFERENCES_SAVE_PATH, FileAccess.WRITE_READ)
+	prefs.store_var(GlobalData.preference_data)
+	prefs.close()
 	
-func load_options() -> void:
-	pass
+func load_preferences() -> void:
+	var prefs = FileAccess.open(PREFERENCES_SAVE_PATH, FileAccess.READ)
+	if prefs:
+		GlobalData.preference_data = prefs.get_var()
+		prefs.close()

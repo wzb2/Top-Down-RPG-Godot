@@ -46,7 +46,7 @@ func set_text_label(text: String, text_animation_speed: float = 50) -> void:
 	
 func set_answer_label(options: Array) -> void:
 	var string: String = ""
-	available_options = options.filter(func(option: Dictionary): return Globals.make_null_false(QuestData.data.get(option.get("condition"))) != Globals.make_null_false(option.get("invert_condition")) if option.get("condition") else true)
+	available_options = options.filter(func(option: Dictionary): return Globals.make_null_false(GlobalData.quest_data.get(option.get("condition"))) != Globals.make_null_false(option.get("invert_condition")) if option.get("condition") else true)
 	
 	for i in len(available_options):
 		string += "[" + str(i + 1) + "] "
