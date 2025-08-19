@@ -114,7 +114,6 @@ metadata/_custom_type_script = "uid://ncjv5cinpppi"
 position = Vector2(0, -2.5)
 texture = ExtResource("1_ujxy8")
 hframes = 4
-frame = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2.5)
@@ -129,7 +128,7 @@ libraries = {
 tree_root = SubResource("AnimationNodeBlendSpace2D_2xyks")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
-parameters/blend_position = Vector2(0, 0)
+parameters/blend_position = Vector2(0, 0.615385)
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 position = Vector2(0, -2.5)

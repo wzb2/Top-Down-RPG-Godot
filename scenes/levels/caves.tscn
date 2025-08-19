@@ -800,7 +800,7 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_110tw"]
 size = Vector2(16, 16)
 
-[node name="Level" type="Node2D" node_paths=PackedStringArray("player", "camera", "tilemap_floor", "tilemap_trees")]
+[node name="Caves" type="Node2D" node_paths=PackedStringArray("player", "camera", "tilemap_floor", "tilemap_trees")]
 process_mode = 1
 script = ExtResource("1_geyuh")
 player = NodePath("World/Player")

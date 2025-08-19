@@ -241,7 +241,6 @@ position = Vector2(0, -6)
 texture = ExtResource("2_qhqgy")
 hframes = 4
 vframes = 4
-frame = 1
 
 [node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -257,6 +256,8 @@ parameters/PlayerAnimationStates/WalkBlendSpace/blend_position = Vector2(0, 0)
 parameters/TimeScale/scale = 1.0
 
 [node name="InventoryUI" parent="." instance=ExtResource("8_smehm")]
+
+[node name="MapMenu" parent="." instance=ExtResource("12_3v2ag")]
 
 [node name="HUD" parent="." instance=ExtResource("5_qlg0r")]
 
@@ -314,7 +315,5 @@ target_position = Vector2(0, 0)
 hit_from_inside = true
 
 [node name="GameMenu" parent="." instance=ExtResource("11_d2wvv")]
-
-[node name="MapMenu" parent="." instance=ExtResource("12_3v2ag")]
 
 [connection signal="body_entered" from="Attack/AttackArea2D" to="." method="_on_attack_area_2d_body_entered"]

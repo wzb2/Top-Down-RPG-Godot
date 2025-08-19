@@ -41,6 +41,10 @@ enabled=PackedStringArray("res://addons/safe_resource_loader/plugin.cfg")
 
 persist=""
 
+[gui]
+
+common/snap_controls_to_pixels=false
+
 [input]
 
 up={

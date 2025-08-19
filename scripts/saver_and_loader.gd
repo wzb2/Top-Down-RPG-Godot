@@ -35,40 +35,43 @@ func clear_temp_levels() -> void:
 
 
 func save_game() -> void:
-	var saved_player: SavedPlayer = SavedPlayer.new()
-	var player: Player = get_tree().current_scene.player
-	
-	saved_player.current_level_name = current_level_name
-	
-	saved_player.player_equipment_inventory_slots = player.equipment_inventory.slots.duplicate()
-	saved_player.player_equipped_accessories_inventory_slots = player.equipped_accessories_inventory.slots.duplicate(true)
-	saved_player.player_inventory_slots = player.inventory.slots.duplicate()
-	saved_player.player_hp = player.hp
-	saved_player.player_position = player.position
-	saved_player.quest_data = GlobalData.quest_data
-	
-	save_level()
-	
-	var dir = DirAccess.open(save_folder_path)
-	var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
-	var temp_levels: Array = level_save_list.filter(func(file_name: String): return file_name.begins_with("temp_")) as Array[String]
-	for i in temp_levels:
-		var path: String = save_folder_path + "/" + i
-		if FileAccess.file_exists(path):
-			var temp_level_save: SavedLevel = SafeResourceLoader.load(path)
-			if temp_level_save:
-				var perm_level_save: SavedLevel = temp_level_save.duplicate()
-				ResourceSaver.save(perm_level_save, save_folder_path + "/" + i.replace("temp_", ""))
-	
-	ResourceSaver.save(saved_player, player_save_path)#, ResourceSaver.FLAG_BUNDLE_RESOURCES)
+	if current_save_folder:
+		var saved_player: SavedPlayer = SavedPlayer.new()
+		var player: Player = get_tree().current_scene.player
+		
+		saved_player.current_level_name = current_level_name
+		
+		saved_player.player_equipment_inventory_slots = player.equipment_inventory.slots.duplicate()
+		saved_player.player_equipped_accessories_inventory_slots = player.equipped_accessories_inventory.slots.duplicate(true)
+		saved_player.player_inventory_slots = player.inventory.slots.duplicate()
+		saved_player.player_hp = player.hp
+		saved_player.player_position = player.position
+		saved_player.quest_data = GlobalData.quest_data
+		saved_player.map_marker_data = GlobalData.map_marker_data.duplicate(true)
+		
+		save_level()
+		
+		var dir = DirAccess.open(save_folder_path)
+		var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
+		var temp_levels: Array = level_save_list.filter(func(file_name: String): return file_name.begins_with("temp_")) as Array[String]
+		for i in temp_levels:
+			var path: String = save_folder_path + "/" + i
+			if FileAccess.file_exists(path):
+				var temp_level_save: SavedLevel = SafeResourceLoader.load(path)
+				if temp_level_save:
+					var perm_level_save: SavedLevel = temp_level_save.duplicate()
+					ResourceSaver.save(perm_level_save, save_folder_path + "/" + i.replace("temp_", ""))
+		
+		ResourceSaver.save(saved_player, player_save_path)
 
 func save_level() -> void:
-	var saved_level: SavedLevel = SavedLevel.new()
-	
-	for i in get_tree().get_nodes_in_group("persist"):
-		i.on_save(saved_level.data)
-	
-	ResourceSaver.save(saved_level, save_folder_path + "/temp_" + current_level_name + ".tres")
+	if current_save_folder:
+		var saved_level: SavedLevel = SavedLevel.new()
+		
+		for i in get_tree().get_nodes_in_group("persist"):
+			i.on_save(saved_level.data)
+		
+		ResourceSaver.save(saved_level, save_folder_path + "/temp_" + current_level_name + ".tres")
 
 
 func load_game() -> void:
@@ -83,6 +86,7 @@ func load_game() -> void:
 	clear_temp_levels()
 	
 	GlobalData.quest_data = saved_player.quest_data
+	GlobalData.map_marker_data = saved_player.map_marker_data.duplicate(true)
 	
 	get_tree().change_scene_to_file("res://scenes/levels/" + saved_player.current_level_name + ".tscn")
 	while not get_tree().current_scene:
@@ -130,15 +134,16 @@ func load_game() -> void:
 	load_level()
 
 func load_level() -> void:
-	var path: String = save_folder_path + "/temp_" + current_level_name + ".tres"
-	if FileAccess.file_exists(path):
-		var saved_level: SavedLevel = SafeResourceLoader.load(path)
-		if saved_level:
-			for i in get_tree().get_nodes_in_group("persist"):
-				if saved_level.data.keys().has(i.name):
-					i.on_load(saved_level.data[i.name])
-				else:
-					i.queue_free()
+	if current_save_folder:
+		var path: String = save_folder_path + "/temp_" + current_level_name + ".tres"
+		if FileAccess.file_exists(path):
+			var saved_level: SavedLevel = SafeResourceLoader.load(path)
+			if saved_level:
+				for i in get_tree().get_nodes_in_group("persist"):
+					if saved_level.data.keys().has(i.name):
+						i.on_load(saved_level.data[i.name])
+					else:
+						i.queue_free()
 
 
 func new_game() -> void:

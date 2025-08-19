@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://df1xbtmo8mear"]
+
+[ext_resource type="Script" uid="uid://cuixhv3gcocgt" path="res://scripts/map_icon.gd" id="1_2yqxl"]
+[ext_resource type="Texture2D" uid="uid://l06tkuij26nh" path="res://images/Map Icons.png" id="1_eykmu"]
+
+[node name="MapIcon" type="Sprite2D"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_eykmu")
+hframes = 2
+vframes = 2
+frame = 1
+script = ExtResource("1_2yqxl")
+
+[node name="MenuButton" type="MenuButton" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 8)
+toggle_mode = false
+button_mask = 3
+item_count = 1
+popup/item_0/text = "Delete Marker"
+popup/item_0/id = 0
+
+[connection signal="about_to_popup" from="MenuButton" to="." method="_on_menu_button_about_to_popup"]
+[connection signal="mouse_entered" from="MenuButton" to="." method="_on_menu_button_mouse_entered"]
+[connection signal="mouse_exited" from="MenuButton" to="." method="_on_menu_button_mouse_exited"]

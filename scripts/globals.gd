@@ -9,10 +9,12 @@ const PLAYER_RIGHT_FRAME: int = 7
 
 const ENEMY_COLLISION_LAYER: int = 2
 
+const MAIN_LEVEL_NAME: String = "level"
+
 static func make_null_false(input) -> bool:
 	if input == null:
 		return false
-	return  input
+	return input
 
 static func update_proportional_controller_float(current: float, setpoint: float, rate: float, _delta: float) -> float:
 	var error: float = setpoint - current

@@ -1,9 +1,26 @@
-[gd_scene load_steps=3 format=3 uid="uid://0sytm2ql87dw"]
+[gd_scene load_steps=9 format=3 uid="uid://0sytm2ql87dw"]
 
 [ext_resource type="Script" uid="uid://bxrqpov4j5epc" path="res://scripts/map_menu.gd" id="1_0u4ms"]
 [ext_resource type="Texture2D" uid="uid://cnmbij1dhea53" path="res://images/Map.png" id="2_laxi0"]
+[ext_resource type="PackedScene" uid="uid://df1xbtmo8mear" path="res://scenes/map_icon.tscn" id="3_4o7ke"]
+[ext_resource type="Texture2D" uid="uid://l06tkuij26nh" path="res://images/Map Icons.png" id="4_568og"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_568og"]
+atlas = ExtResource("4_568og")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_568og"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gihum"]
+atlas = ExtResource("4_568og")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wde4p"]
+atlas = ExtResource("4_568og")
+region = Rect2(16, 16, 16, 16)
 
 [node name="MapMenu" type="CanvasLayer"]
+layer = 2
 script = ExtResource("1_0u4ms")
 
 [node name="Control" type="Control" parent="."]
@@ -48,18 +65,102 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0980392, 0.0980392, 0.0980392, 0.509804)
 
-[node name="MapTextureRect" type="TextureRect" parent="Control/MapWindow"]
+[node name="MapSprite" type="TextureRect" parent="Control/MapWindow"]
+layout_mode = 0
+offset_right = 288.0
+offset_bottom = 162.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_laxi0")
+
+[node name="PlayerIcon" parent="Control/MapWindow" instance=ExtResource("3_4o7ke")]
+frame = 0
+is_permanent = true
+
+[node name="MarkerMenu" type="PanelContainer" parent="Control"]
+layout_mode = 2
+offset_right = 60.0
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarkerMenu"]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Label" type="Label" parent="Control/MarkerMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Add Marker"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control/MarkerMenu/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_568og")
+stretch_mode = 3
+
+[node name="Marker1Button" type="Button" parent="Control/MarkerMenu/VBoxContainer/TextureRect"]
+z_index = -1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -115.0
-offset_top = -65.0
-offset_right = 173.0
-offset_bottom = 97.0
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("2_laxi0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_568og")
+
+[node name="TextureRect2" type="TextureRect" parent="Control/MarkerMenu/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_gihum")
+stretch_mode = 3
+
+[node name="Marker2Button" type="Button" parent="Control/MarkerMenu/VBoxContainer/TextureRect2"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_568og")
+
+[node name="TextureRect3" type="TextureRect" parent="Control/MarkerMenu/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_wde4p")
+stretch_mode = 3
+
+[node name="Marker3Button" type="Button" parent="Control/MarkerMenu/VBoxContainer/TextureRect3"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_568og")
+
+[connection signal="gui_input" from="Control/MapWindow/MapSprite" to="." method="_on_map_sprite_gui_input"]
+[connection signal="pressed" from="Control/MapWindow/PlayerIcon" to="." method="_on_player_icon_pressed"]
+[connection signal="pressed" from="Control/MarkerMenu/VBoxContainer/TextureRect/Marker1Button" to="." method="_on_marker_1_button_pressed"]
+[connection signal="pressed" from="Control/MarkerMenu/VBoxContainer/TextureRect2/Marker2Button" to="." method="_on_marker_2_button_pressed"]
+[connection signal="pressed" from="Control/MarkerMenu/VBoxContainer/TextureRect3/Marker3Button" to="." method="_on_marker_3_button_pressed"]
