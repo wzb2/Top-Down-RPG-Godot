@@ -4,7 +4,7 @@ extends Node
 	get:
 		return get_tree().current_scene.scene_file_path.get_file().get_basename()
 
-var current_save_folder: int
+var current_save_folder: int = -1
 
 const PREFERENCES_SAVE_PATH: String = "user://prefs.dat"
 
@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func clear_temp_levels() -> void:
-	if current_save_folder:
+	if current_save_folder != -1:
 		var dir = DirAccess.open(save_folder_path)
 		var level_save_list: Array = Array(dir.get_files()).filter(func(file_name: String): return file_name.ends_with(".tres") and not file_name.begins_with("player")) as Array[String]
 		var temp_levels: Array = level_save_list.filter(func(file_name: String): return file_name.begins_with("temp_")) as Array[String]
@@ -35,7 +35,7 @@ func clear_temp_levels() -> void:
 
 
 func save_game() -> void:
-	if current_save_folder:
+	if current_save_folder != -1:
 		var saved_player: SavedPlayer = SavedPlayer.new()
 		var player: Player = get_tree().current_scene.player
 		
@@ -65,7 +65,7 @@ func save_game() -> void:
 		ResourceSaver.save(saved_player, player_save_path)
 
 func save_level() -> void:
-	if current_save_folder:
+	if current_save_folder != -1:
 		var saved_level: SavedLevel = SavedLevel.new()
 		
 		for i in get_tree().get_nodes_in_group("persist"):
@@ -134,7 +134,7 @@ func load_game() -> void:
 	load_level()
 
 func load_level() -> void:
-	if current_save_folder:
+	if current_save_folder != -1:
 		var path: String = save_folder_path + "/temp_" + current_level_name + ".tres"
 		if FileAccess.file_exists(path):
 			var saved_level: SavedLevel = SafeResourceLoader.load(path)
